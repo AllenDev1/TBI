@@ -10,6 +10,7 @@ const LINKS = [
   { href: '/about', label: 'About' },
   { href: '/services', label: 'Services' },
   { href: '/work', label: 'Work' },
+  { href: '/blog', label: 'Journal' },
 ];
 
 export default function Navbar({ theme = 'light' }: { theme?: 'light' | 'dark' }) {

@@ -8,6 +8,7 @@ const NAV = [
   { href: '/about', label: 'About Us' },
   { href: '/services', label: 'Services' },
   { href: '/work', label: 'Our Work' },
+  { href: '/blog', label: 'Journal' },
   { href: '/contact', label: 'Contact' },
   { href: '/privacy', label: 'Privacy Policy' },
   { href: '/terms', label: 'Terms of Service' },

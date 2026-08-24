@@ -192,6 +192,89 @@ export default async function ServiceDetailPage({ params }: Props) {
           </div>
         </section>
 
+        {/* ═══ How it runs — the trail for this service specifically ═══ */}
+        <section className="bg-paper-warm pb-16 sm:pb-20">
+          <Ridge fill="#F4EEE3" className="-mt-px h-14 -translate-y-full sm:h-20" />
+          <div className="container-site pt-12">
+            <Reveal className="text-center">
+              <p className="chapter justify-center">
+                How It Runs
+                <span className="font-devanagari text-base normal-case tracking-normal text-ink-faint" lang="ne">
+                  · हाम्रो बाटो
+                </span>
+              </p>
+              <h2 className="mx-auto mt-4 max-w-2xl font-display text-3xl font-black text-ink sm:text-4xl">
+                From first call to launch
+              </h2>
+            </Reveal>
+            {/* the dotted trail runs down the left, each stage a camp along it */}
+            <ol className="mx-auto mt-10 max-w-3xl space-y-8">
+              {detail.process.map((phase, i) => (
+                <Reveal key={phase.step} delay={i * 60} as="li" className="relative flex gap-5">
+                  <div className="flex flex-col items-center">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-madder font-display text-sm font-bold text-paper">
+                      {i + 1}
+                    </span>
+                    {i < detail.process.length - 1 && (
+                      <span aria-hidden className="trail-divider mt-2 h-full min-h-[1.5rem] flex-1" />
+                    )}
+                  </div>
+                  <div className="pb-1">
+                    <h3 className="font-display text-xl font-bold text-ink">{phase.step}</h3>
+                    <p className="mt-1.5 leading-relaxed text-ink-soft">{phase.text}</p>
+                  </div>
+                </Reveal>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        {/* ═══ Pricing — published deliberately; it is the first thing every
+            enquiry asks and almost nobody in this market answers it ═══ */}
+        <section className="bg-paper pb-16 sm:pb-20">
+          <Ridge fill="#FBF9F5" className="-mt-px h-14 -translate-y-full sm:h-20" />
+          <div className="container-site pt-12">
+            <Reveal className="text-center">
+              <p className="chapter justify-center">
+                What It Costs
+                <span className="font-devanagari text-base normal-case tracking-normal text-ink-faint" lang="ne">
+                  · लागत
+                </span>
+              </p>
+              <h2 className="mx-auto mt-4 max-w-2xl font-display text-3xl font-black text-ink sm:text-4xl">
+                Straight answers on price
+              </h2>
+              <p className="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-ink-soft">
+                Most agencies here will not give you a number before a meeting. These are the
+                bands we actually quote inside, so you can tell whether we are worth the meeting.
+              </p>
+            </Reveal>
+
+            <div className="mx-auto mt-10 max-w-4xl space-y-4">
+              {detail.pricing.map((band, i) => (
+                <Reveal key={band.tier} delay={i * 50} as="article">
+                  <div className="card-note rounded-2xl p-6">
+                    <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+                      <h3 className="font-display text-xl font-bold text-ink">{band.tier}</h3>
+                      <p className="font-display text-lg font-bold text-madder">{band.range}</p>
+                    </div>
+                    <p className="mt-2 leading-relaxed text-ink-soft">{band.fits}</p>
+                    <p className="mt-3 text-sm font-semibold uppercase tracking-[0.14em] text-ink-faint">
+                      {band.timeline}
+                    </p>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+
+            <Reveal className="mx-auto mt-8 max-w-3xl">
+              <p className="text-center text-base italic leading-relaxed text-ink-faint">
+                {detail.pricingNote}
+              </p>
+            </Reveal>
+          </div>
+        </section>
+
         {/* ═══ Related work ═══ */}
         {related.length > 0 && (
           <section className="bg-paper-warm pb-16 sm:pb-20">

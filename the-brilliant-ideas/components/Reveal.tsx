@@ -7,7 +7,7 @@ type RevealProps = {
   className?: string;
   /** Stagger delay in ms */
   delay?: number;
-  as?: 'div' | 'section' | 'article' | 'li' | 'figure';
+  as?: 'div' | 'section' | 'article' | 'li' | 'figure' | 'nav';
 };
 
 /** Fades content up into view the first time it scrolls into the viewport. */

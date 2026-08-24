@@ -61,6 +61,8 @@ export default async function ProjectPage({ params }: Props) {
   // relabelled to read like a colophon rather than an app-store info bar.
   const fieldNotes = [
     { label: 'Launch', value: project.date },
+    { label: 'Type', value: project.caseStudy?.projectType },
+    { label: 'Our role', value: project.caseStudy?.role },
     { label: 'Platform', value: project.tags.join(' · ') },
     { label: 'Field', value: project.appMeta?.category },
     { label: 'Studio', value: project.appMeta?.developer ?? 'The Brilliant Ideas' },
@@ -374,9 +376,102 @@ export default async function ProjectPage({ params }: Props) {
           </div>
         </section>
 
+        {/* ——— The expedition log — problem, route taken, what was planted ———
+            Only rendered where real narrative exists in lib/projects.ts; nothing
+            here is generated from the shape of the data. */}
+        {project.caseStudy && (
+          <section className="bg-paper-warm pb-16 sm:pb-24">
+            <Ridge fill="#F4EEE3" className="-mt-px h-14 -translate-y-full sm:h-20" />
+            <div className="container-site pt-12">
+              <Reveal className="text-center">
+                <p className="chapter justify-center">
+                  The Expedition Log
+                  <span className="font-devanagari text-base normal-case tracking-normal text-ink-faint" lang="ne">
+                    · अभियान
+                  </span>
+                </p>
+                <h2 className="mx-auto mt-4 max-w-2xl font-display text-3xl font-black text-ink sm:text-4xl">
+                  How this one was climbed
+                </h2>
+              </Reveal>
+
+              <div className="mx-auto mt-12 max-w-3xl space-y-12">
+                {(
+                  [
+                    { n: '01', h: 'The problem', ne: 'समस्या', body: project.caseStudy.challenge },
+                    { n: '02', h: 'The route we took', ne: 'बाटो', body: project.caseStudy.approach },
+                    { n: '03', h: 'What shipped', ne: 'नतिजा', body: project.caseStudy.outcome },
+                  ] as const
+                ).map((act, i) => (
+                  <Reveal key={act.n} as="article" delay={i * 80}>
+                    <div className="flex items-baseline gap-4">
+                      <span aria-hidden className="font-display text-lg font-bold text-ink-faint">
+                        {act.n}
+                      </span>
+                      <h3 className="font-display text-2xl font-black text-ink sm:text-[1.75rem]">
+                        {act.h}
+                        <span
+                          className="ml-3 font-devanagari text-base font-medium text-ink-faint"
+                          lang="ne"
+                        >
+                          {act.ne}
+                        </span>
+                      </h3>
+                    </div>
+                    <div className="mt-4 space-y-4 sm:pl-10">
+                      {act.body.map((para, j) => (
+                        <p key={j} className="text-lg leading-[1.8] text-ink-soft">
+                          {para}
+                        </p>
+                      ))}
+                    </div>
+                  </Reveal>
+                ))}
+              </div>
+
+              {/* What we built, itemised */}
+              <div className="mt-16">
+                <Reveal className="text-center">
+                  <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-ink-faint">
+                    Worth naming
+                  </h3>
+                </Reveal>
+                <div className="mx-auto mt-8 grid max-w-5xl gap-5 sm:grid-cols-2">
+                  {project.caseStudy.highlights.map((item, i) => (
+                    <Reveal key={item.title} delay={i * 60} as="article" className="card-note rounded-2xl p-6">
+                      <h4 className="font-display text-lg font-bold text-ink">{item.title}</h4>
+                      <p className="mt-2 leading-relaxed text-ink-soft">{item.text}</p>
+                    </Reveal>
+                  ))}
+                </div>
+              </div>
+
+              {/* The kit carried */}
+              <Reveal className="mx-auto mt-14 max-w-3xl border-t border-ink/10 pt-8 text-center">
+                <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-ink-faint">
+                  Built with
+                </h3>
+                <ul className="mt-5 flex flex-wrap justify-center gap-2.5">
+                  {project.caseStudy.stack.map((tech) => (
+                    <li
+                      key={tech}
+                      className="rounded-full border border-ink/15 px-4 py-1.5 text-sm font-semibold text-ink-soft"
+                    >
+                      {tech}
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
+            </div>
+          </section>
+        )}
+
         {/* ——— Plates — the screens as printed editorial photographs ——— */}
-        <section className="bg-paper-warm pb-16 sm:pb-24">
-          <Ridge fill="#F4EEE3" className="-mt-px h-14 -translate-y-full sm:h-20" />
+        <section className={`${project.caseStudy ? 'bg-paper' : 'bg-paper-warm'} pb-16 sm:pb-24`}>
+          <Ridge
+            fill={project.caseStudy ? '#FBF9F5' : '#F4EEE3'}
+            className="-mt-px h-14 -translate-y-full sm:h-20"
+          />
           {/* dhaka weave running edge to edge — fabric trim on the gallery */}
           <div
             aria-hidden

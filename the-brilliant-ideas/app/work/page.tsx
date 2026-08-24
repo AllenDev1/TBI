@@ -14,7 +14,7 @@ import { PROJECTS } from '@/lib/projects';
 export const metadata: Metadata = {
   title: 'Our Work: Projects & Case Studies',
   description:
-    'Explore projects by The Brilliant Ideas: The Brilliant Chess, PixeryHub, JESTHA, NepaliNest, and more. Websites, mobile apps, and products built in Nepal.',
+    'Explore projects by The Brilliant Ideas: The Brilliant Chess, PixeryHub, Nepaler, NepaliNest, and more. Websites, mobile apps, and products built in Nepal.',
   alternates: { canonical: `${SITE.url}/work` },
   openGraph: {
     title: 'Our Work | The Brilliant Ideas',
