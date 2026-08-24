@@ -8,3 +8,12 @@
 
 [[plugins]]
   package = "@netlify/plugin-nextjs"
+
+# Canonicalise the host. www currently serves a full 200 duplicate of the site,
+# which splits crawl budget and link signals across two hostnames (GSC lists
+# www.thebrilliantideas.com/ as its own page). A 301 to the apex consolidates them.
+[[redirects]]
+  from = "https://www.thebrilliantideas.com/*"
+  to = "https://thebrilliantideas.com/:splat"
+  status = 301
+  force = true
