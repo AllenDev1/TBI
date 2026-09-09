@@ -1,13 +1,14 @@
 [build]
-  base = "the-brilliant-ideas"
+  base = "tbi-nuxt"
   command = "npm run build"
-  publish = ".next"
+  publish = "dist"
 
 [build.environment]
   NODE_VERSION = "22"
 
-[[plugins]]
-  package = "@netlify/plugin-nextjs"
+# Nitro detects Netlify and emits the SSR function + `_redirects` on its own
+# (the old /blog/* and /work/jestha 301s live in nuxt.config.ts routeRules),
+# so no framework plugin is needed.
 
 # Canonicalise the host. www currently serves a full 200 duplicate of the site,
 # which splits crawl budget and link signals across two hostnames (GSC lists
