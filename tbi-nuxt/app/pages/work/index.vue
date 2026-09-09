@@ -50,8 +50,8 @@ useJsonLd({
           <NuxtImg
             src="/image-story/summit-flags.webp"
             alt="A watercolour of a lone climber on a Himalayan summit beneath a line of prayer flags, a stupa, pagoda, and waterfall in the valley below"
-            width="1114"
-            height="1412"
+            width="768"
+            height="930"
             preload
             loading="eager"
             sizes="xs:90vw sm:480px"
@@ -91,7 +91,6 @@ useJsonLd({
                   alt=""
                   aria-hidden="true"
                   width="824"
-                  height="824"
                   sizes="56px"
                   class="mt-6 h-12 w-12 object-contain sm:h-14 sm:w-14"
                 />

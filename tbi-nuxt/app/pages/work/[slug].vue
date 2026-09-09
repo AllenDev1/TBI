@@ -134,7 +134,6 @@ useJsonLd(
             :src="heroIcon"
             :alt="`${project.title} logo`"
             width="824"
-            height="824"
             loading="eager"
             sizes="80px"
             class="mt-7 h-16 w-16 object-contain sm:h-20 sm:w-20"
@@ -205,7 +204,6 @@ useJsonLd(
                 :src="heroShots[0]"
                 :alt="`${project.title} screen 1`"
                 width="1320"
-                height="2868"
                 preload
                 loading="eager"
                 class="w-full rounded-[1.4rem] shadow-[0_24px_60px_rgba(0,0,0,0.4)] ring-1 ring-white/15"
@@ -217,7 +215,6 @@ useJsonLd(
                 :src="heroShots[1] ?? heroShots[0]"
                 :alt="`${project.title} screen 2`"
                 width="1320"
-                height="2868"
                 preload
                 loading="eager"
                 class="w-full rounded-[1.6rem] shadow-[0_40px_96px_rgba(0,0,0,0.52)] ring-1 ring-white/25"
@@ -229,7 +226,6 @@ useJsonLd(
                 :src="heroShots[2] ?? heroShots[0]"
                 :alt="`${project.title} screen 3`"
                 width="1320"
-                height="2868"
                 preload
                 loading="eager"
                 class="w-full rounded-[1.4rem] shadow-[0_24px_60px_rgba(0,0,0,0.4)] ring-1 ring-white/15"
@@ -464,7 +460,6 @@ useJsonLd(
                 :src="src"
                 :alt="`${project.title} screenshot ${i + 1}`"
                 width="1320"
-                height="2868"
                 loading="lazy"
                 class="h-[360px] w-auto rounded-[0.7rem] sm:h-[480px]"
                 sizes="400px"

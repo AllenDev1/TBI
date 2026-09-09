@@ -75,8 +75,8 @@ const [lead, ...rest] = POSTS_BY_DATE;
           <NuxtImg
             src="/image-story/begin-story.webp"
             alt="A watercolour of an open handmade journal resting on a stone beside a trail, a lantern and prayer flags behind it"
-            width="1024"
-            height="1536"
+            width="1090"
+            height="832"
             preload
             loading="eager"
             sizes="xs:80vw sm:420px"

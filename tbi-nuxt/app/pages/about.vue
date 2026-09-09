@@ -25,28 +25,28 @@ const VALUES = [
   {
     title: 'Steady as the Rhino',
     subtitle: 'Reliability',
-    image: '/image-story/img5.webp',
+    image: '/image-story/img5.webp', w: 1122, h: 1402,
     description:
       'The one-horned rhino of Chitwan moves with unstoppable purpose. So do we: deadlines kept, promises delivered, no surprises.',
   },
   {
     title: 'Bright as the Laligurans',
     subtitle: 'Creativity',
-    image: '/image-story/laligurans-bloom.webp',
+    image: '/image-story/laligurans-bloom.webp', w: 1122, h: 1402,
     description:
       'In spring, whole hillsides bloom red with rhododendron. Our work is made to stand out the same way, impossible to miss.',
   },
   {
     title: 'Bold as the Danphe',
     subtitle: 'Innovation',
-    image: '/image-story/danphe-nepal.webp',
+    image: '/image-story/danphe-nepal.webp', w: 1114, h: 1412,
     description:
       'The Himalayan monal wears every colour without fear. We embrace new technologies and daring ideas just as freely.',
   },
   {
     title: 'Honest as the Mountains',
     subtitle: 'Integrity',
-    image: '/image-story/mountain-lake.webp',
+    image: '/image-story/mountain-lake.webp', w: 1254, h: 1254,
     description:
       'The Himalayas do not pretend. We are transparent about scope, cost, and timelines, with our clients and with each other.',
   },
@@ -252,8 +252,8 @@ const SOCIAL_ORDER = ['linkedin', 'github', 'instagram', 'twitter', 'facebook'] 
               <NuxtImg
                 :src="value.image"
                 :alt="value.title"
-                width="1122"
-                height="1402"
+                :width="value.w"
+                :height="value.h"
                 sizes="xs:80vw lg:44vw"
                 class="h-auto w-full max-w-[340px] object-contain sm:max-w-[420px] lg:max-w-[480px]"
               />

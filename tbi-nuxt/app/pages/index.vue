@@ -264,7 +264,6 @@ const SERVICE_LINKS = [
                   alt=""
                   aria-hidden="true"
                   width="824"
-                  height="824"
                   sizes="56px"
                   class="mt-6 h-12 w-12 object-contain sm:h-14 sm:w-14"
                 />

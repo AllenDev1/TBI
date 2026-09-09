@@ -122,7 +122,7 @@ const year = new Date().getFullYear();
                 aria-hidden="true"
                 class="absolute inset-0 -m-2 rounded-full bg-[radial-gradient(circle,rgba(255,182,122,0.3),transparent_70%)] blur-md"
               />
-              <NuxtImg src="/white-logo.webp" alt="The Brilliant Ideas logo" width="44" height="44" class="relative" />
+              <NuxtImg src="/white-logo.webp" alt="The Brilliant Ideas logo" width="36" height="44" class="relative" />
             </span>
             <span class="font-display text-xl font-bold text-white">The Brilliant Ideas</span>
           </NuxtLink>
