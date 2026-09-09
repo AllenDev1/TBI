@@ -1,8 +1,11 @@
 import type { Config } from 'tailwindcss';
 
-// Content globs are supplied by @nuxtjs/tailwindcss (app/**, components, pages,
-// plugins, app.vue …), so only the theme lives here.
-const config: Partial<Config> = {
+const config: Config = {
+  content: [
+    './app/**/*.{ts,tsx}',
+    './components/**/*.{ts,tsx}',
+    './lib/**/*.{ts,tsx}',
+  ],
   theme: {
     extend: {
       colors: {
@@ -53,12 +56,10 @@ const config: Partial<Config> = {
           faint: '#E8F2EC',
         },
       },
-      // @nuxt/fonts reads these family names out of the compiled CSS and
-      // self-hosts them (subset, font-display: swap) — no runtime Google request.
       fontFamily: {
-        display: ['Fraunces', 'Georgia', 'serif'],
-        body: ['Inter', 'system-ui', 'sans-serif'],
-        devanagari: ['"Noto Serif Devanagari"', 'serif'],
+        display: ['var(--font-display)', 'Georgia', 'serif'],
+        body: ['var(--font-body)', 'system-ui', 'sans-serif'],
+        devanagari: ['var(--font-devanagari)', 'serif'],
       },
       animation: {
         'soar': 'soar 14s ease-in-out infinite',

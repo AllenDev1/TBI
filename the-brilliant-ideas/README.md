@@ -1,161 +1,52 @@
-# The Brilliant Ideas — Digital Agency Website
+# The Brilliant Ideas
 
-The marketing site for **The Brilliant Ideas**, a digital agency from Nepal building
-websites, mobile apps, brands, and software products. Built with Next.js, TypeScript,
-and Tailwind CSS around a "Himalayan storytelling" aesthetic — a warm paper canvas,
-hand-drawn Nepali artwork, and gentle scroll-driven motion.
+The marketing site for [thebrilliantideas.com](https://thebrilliantideas.com), a digital agency in Biratnagar and Kathmandu, Nepal. Built with **Nuxt 4**, fully prerendered, deployed on Netlify.
 
-## Features
+## Stack
 
-🎨 **Design & storytelling**
-- Light "paper" canvas with Himalayan-ink text and a sunrise-orange / laligurans (rhododendron) accent palette
-- Hand-drawn SVG artwork of Nepali motifs — the danphe bird, a one-horned rhino, mountain ridges
-- Scroll-driven storytelling: a swaying lantern, a silk-road journey trail, parallax layers, and reveal-on-scroll sections
-- `prefers-reduced-motion` respected throughout
-
-🖼️ **Pages**
-- **Home** — hero, the journey, the craft, selected work, the crew, and a closing CTA
-- **Work** — portfolio listing, with a dynamic `work/[slug]` detail page per project
-- **Services** — service offerings and how-we-work process
-- **About** — team, values, and company story
-- **Contact** — validated contact form with reCAPTCHA and budget/service pickers
-- **Privacy**, **Terms**, and a custom **404**
-
-🛠️ **Technical**
-- **Next.js 16** (App Router) + **React 19** + **TypeScript**
-- **Tailwind CSS 3** with a custom theme (`tailwind.config.ts`)
-- **Lenis** smooth scrolling and **Three.js** animated hero starfield (lazy-loaded)
-- **Fraunces** (display) + **Inter** (body) via `next/font`
-- SEO: `sitemap.ts`, `robots.ts`, JSON-LD Organization + WebSite schema, OpenGraph & Twitter cards
-- Google Analytics + Microsoft Clarity, Google reCAPTCHA v2, `axios`-based form submission
-
-## Getting Started
-
-### Prerequisites
-
-- Node.js 18+
-- npm
-
-### Installation
-
-```bash
-cd the-brilliant-ideas
-npm install
-```
-
-### Environment variables
-
-Copy the example env file and fill in your values:
-
-```bash
-cp .env.local.example .env.local
-```
-
-| Variable | Purpose |
+| Concern | Choice |
 | --- | --- |
-| `NEXT_PUBLIC_API_URL` | Base URL of the backend API that receives contact-form submissions (`POST {API_URL}/tbi-contact`) |
-| `NEXT_PUBLIC_RECAPTCHA_SITE_KEY` | Google reCAPTCHA v2 site key for the contact form |
+| Framework | Nuxt 4 (Vue 3.5, Nitro, Vite) |
+| Styling | Tailwind CSS 3 via `@nuxtjs/tailwindcss`, custom design tokens in `tailwind.config.ts` |
+| Images | `@nuxt/image` with Nuxt-style responsive `sizes`; Netlify Image CDN in production, IPX in dev |
+| Fonts | `@nuxt/fonts` self-hosting Fraunces, Inter and Noto Serif Devanagari |
+| Analytics | `@nuxt/scripts` registry (Google Analytics, Microsoft Clarity), loaded after hydration |
+| Smooth scroll | Lenis, as a client-only plugin (`app/plugins/lenis.client.ts`) |
+| SEO | `useSeoMeta`/`useHead`, JSON-LD per page, Nitro routes for `sitemap.xml` and `robots.txt` |
 
-### Development
+## Layout
+
+```
+app/
+  app.vue              site-wide <head>: title template, defaults, Organization + WebSite schema
+  error.vue            404 / error page
+  pages/               file-based routes (about, services/[slug], work/[slug], blog/[slug] …)
+  components/          auto-imported; art/ → <ArtRidge>, card/ → <CardChrome>, blog/ → <BlogBlock>
+  composables/         usePageSeo (canonical + og:url + per-page meta), useJsonLd
+  plugins/             lenis.client.ts
+  utils/               formatDate
+  assets/css/main.css  Tailwind entry + the site's component layer
+shared/data/           typed content: site, services, projects, blog posts, team, testimonials
+server/routes/         sitemap.xml.ts, robots.txt.ts
+nuxt.config.ts         modules, runtime config, route rules (prerender + 301s), fonts, scripts
+```
+
+Content is code: every page renders from the typed objects in `shared/data`, which the Nitro sitemap route reads as well, so a new project or post is one entry in one file.
+
+## Develop
 
 ```bash
-npm run dev
+npm install          # .npmrc sets legacy-peer-deps (npm 10.9 arborist bug)
+npm run dev          # http://localhost:3000
+npm run typecheck    # vue-tsc across app, server and shared
+npm run build        # production build + prerender of every route
+npm run preview      # serve the build locally
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+The contact form posts to an external API and uses reCAPTCHA v2. Both public values default in `nuxt.config.ts`; override with `NUXT_PUBLIC_API_BASE` / `NUXT_PUBLIC_RECAPTCHA_SITE_KEY` (see `.env.example`).
 
-### Other scripts
+## Deploy
 
-```bash
-npm run build   # production build
-npm start       # serve the production build
-npm run lint    # run ESLint (next lint)
-```
+Netlify builds from this directory (`netlify.toml` lives here; the site's base directory is `the-brilliant-ideas`). Nitro detects Netlify, prerenders all 25 pages plus `404.html`, emits the SSR function for anything not prerendered, and writes the legacy-URL 301s from `routeRules` into `_redirects`.
 
-## Project Structure
-
-```
-the-brilliant-ideas/
-├── app/                    # Next.js App Router
-│   ├── about/              # About page
-│   ├── contact/            # Contact page
-│   ├── services/           # Services page
-│   ├── work/               # Portfolio listing
-│   │   └── [slug]/         # Dynamic project detail page
-│   ├── privacy/            # Privacy policy
-│   ├── terms/              # Terms
-│   ├── globals.css         # Global styles + utilities
-│   ├── layout.tsx          # Root layout (fonts, metadata, schema, analytics)
-│   ├── page.tsx            # Home page
-│   ├── not-found.tsx       # Custom 404
-│   ├── sitemap.ts          # Generated sitemap
-│   └── robots.ts           # Generated robots.txt
-├── components/             # Reusable components
-│   ├── Navbar.tsx          # Navigation bar
-│   ├── Footer.tsx          # Footer with links & social
-│   ├── ContactForm.tsx     # Validated contact form + reCAPTCHA
-│   ├── HeroStars.tsx       # Three.js starfield
-│   ├── HeroStarsLazy.tsx   # Lazy loader for the starfield
-│   ├── JourneyTrail.tsx    # SVG journey/trail illustration
-│   ├── NepalArt.tsx        # Hand-drawn SVG art (Danphe, Rhino, Ridge…)
-│   ├── StoryScene.tsx      # Scroll storytelling scene
-│   ├── ParallaxLayer.tsx   # Parallax wrapper
-│   ├── Reveal.tsx          # Reveal-on-scroll wrapper
-│   ├── TiltCard.tsx        # Pointer-tilt card
-│   └── SmoothScroll.tsx    # Lenis smooth scroll setup
-├── lib/                    # Content & config (edit these to change copy)
-│   ├── site.ts             # Site metadata, contact info, services
-│   ├── projects.ts         # Portfolio projects
-│   └── team.ts             # Team members
-├── public/                 # Static assets (images, artwork, works, team…)
-├── next.config.ts
-├── tailwind.config.ts
-└── tsconfig.json
-```
-
-## Customization
-
-### Content
-
-Most copy lives in `lib/` — no need to touch page markup for routine updates:
-- **Company info, contact details, and service list** → `lib/site.ts`
-- **Portfolio projects** (title, images, links, tags) → `lib/projects.ts`
-- **Team members** → `lib/team.ts`
-
-### Theme
-
-Colors, fonts, and animations are defined in `tailwind.config.ts`. The palette is named
-after the concept:
-
-- `paper` — the light canvas background (`DEFAULT` / `warm` / `deep`)
-- `ink` — Himalayan-night text (`DEFAULT` / `soft` / `faint`)
-- `sunrise` — brand orange (`#F97316` and variants)
-- `laligurans` — rhododendron red, Nepal's national flower
-- `himal` — cool mountain blues · `forest` — Terai greens
-
-Global utilities and base styles (button classes, section helpers, image glow) live in
-`app/globals.css`.
-
-### Images
-
-Static assets live under `public/` — `works/` for portfolio media, `team/` for headshots,
-`image-story/` for the illustrated scenes. Update the paths referenced in `lib/projects.ts`
-and `lib/team.ts` when you add new ones.
-
-## Deployment
-
-Optimized for **Vercel** (recommended for Next.js), but deployable to any Node.js host
-(Netlify, AWS Amplify, etc.).
-
-1. Push to GitHub
-2. Import the project in Vercel
-3. Add the environment variables above
-4. Deploy
-
-## Browser Support
-
-Latest Chrome, Firefox, Safari, and Edge.
-
-## Contact
-
-For questions, reach out at `info@thebrilliantideas.com`.
+The previous Next.js implementation is kept in `../the-brilliant-ideas-next` for reference and is not deployed.
