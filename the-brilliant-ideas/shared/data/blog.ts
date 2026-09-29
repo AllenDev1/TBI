@@ -74,7 +74,7 @@ export const POSTS: BlogPost[] = [
     author: 'The Brilliant Ideas',
     authorRole: 'Digital agency in Biratnagar and Kathmandu',
     published: '2026-01-06',
-    updated: '2026-08-24',
+    updated: '2026-09-29',
     readTime: '14 min read',
     image: '/image-story/prayer-wheel.webp',
     imageAlt:
@@ -320,7 +320,7 @@ export const POSTS: BlogPost[] = [
       },
       {
         q: 'How much does SEO cost in Nepal?',
-        a: 'A one-off technical audit and fix typically runs from NPR 40,000 to 100,000 depending on the size of the site. Ongoing monthly retainers covering content, local listings, and reporting generally sit between NPR 25,000 and 80,000 a month. Be sceptical of anything much below that: it usually means automated directory submissions rather than work.',
+        a: 'It depends on what you need. A one-off technical audit and fix is a fixed-scope project sized by the site. Ongoing monthly retainers covering content, local listings, and reporting are quoted separately. Be sceptical of retainers priced far below the rest of the market: they usually mean automated directory submissions rather than work.',
       },
       {
         q: 'Do I need a Nepali-language version of my website?',
@@ -344,16 +344,16 @@ export const POSTS: BlogPost[] = [
     h1Accent: 'in Nepal.',
     seoTitle: 'How Much Does a Website Cost in Nepal?',
     seoDescription:
-      'Honest website pricing in Nepal: real cost ranges for business sites, e-commerce, and web apps, what drives the price, the annual running costs nobody mentions, and how to compare quotes.',
+      'What drives the cost of a website in Nepal: the six factors that move a quote, the annual running costs nobody mentions, and how to brief agencies so their quotes are comparable.',
     excerpt:
-      'Almost nobody in this market will give you a number before a meeting. Here are the actual ranges, what moves them, and the running costs that rarely appear on a quote.',
+      'A website quote stops being a mystery once you know what moves it. Here are the six things that drive the number, the running costs that rarely appear on a quote, and how to make quotes comparable.',
     category: 'Pricing',
     ne: 'लागत',
     author: 'The Brilliant Ideas',
     authorRole: 'Digital agency in Biratnagar and Kathmandu',
     published: '2026-08-24',
-    updated: '2026-08-24',
-    readTime: '11 min read',
+    updated: '2026-09-29',
+    readTime: '10 min read',
     image: '/image-story/bamboo-basket.webp',
     imageAlt:
       'A watercolour of a craftsman weaving a bamboo doko basket, the load it will carry already decided by how tightly each strand is placed',
@@ -367,20 +367,20 @@ export const POSTS: BlogPost[] = [
     ],
     intro: [
       'A doko holds exactly as much as the weaving allows. You can see, before anything is loaded into it, whether it was made to carry a harvest or to look reasonable in a shop window. Websites are priced the same way and judged the same way, and the difference is almost never visible in the quote.',
-      'This page exists because the honest answer to “how much does a website cost in Nepal” is a range, and almost nobody in this market will give you one before a meeting. Here is ours, along with the reasoning, so you can walk into any conversation knowing whether you are being quoted fairly.',
+      'The honest answer to “how much does a website cost in Nepal” is that it depends, which is only useful if you know what it depends on. This page covers exactly that, so you can walk into any conversation knowing whether the quote in front of you is fair.',
     ],
     sections: [
       {
-        h: 'Why nobody publishes prices',
+        h: 'Why a single price is the wrong question',
         id: 'why-no-prices',
         body: [
           {
             kind: 'p',
-            text: 'Three reasons, two of them legitimate. The first is that scope genuinely varies by an order of magnitude: “a website” covers a five-page brochure site and a booking platform with payments and inventory. The second is that agencies price partly on the client, and publishing a number removes that flexibility. The third is that a vague quote is easier to inflate later through change requests.',
+            text: 'Because “a website” is not one product. The phrase covers a five-page brochure site and a booking platform with payments and inventory, and the work behind them differs by an order of magnitude. Any single figure quoted for both would be wrong for both.',
           },
           {
             kind: 'p',
-            text: 'The first reason is real, so what follows is banded by project type rather than given as a single figure. The other two are why we would rather tell you up front and lose the enquiries where we are the wrong fit.',
+            text: 'What you can know in advance is what moves the number. Once you understand that, you can shape the scope to fit your budget instead of negotiating blind, and you can tell whether a quote reflects the work or just a guess about the client.',
           },
         ],
       },
@@ -411,33 +411,6 @@ export const POSTS: BlogPost[] = [
         ],
       },
       {
-        h: 'Real ranges, by what you are actually building',
-        id: 'ranges',
-        body: [
-          {
-            kind: 'p',
-            text: 'These are the bands we see across the Nepali market for work done properly, by a team that will still answer the phone in a year. Prices below these bands exist and sometimes make sense; the section after this one covers what you give up.',
-          },
-          {
-            kind: 'table',
-            head: ['What you are building', 'Typical range (NPR)', 'Typical timeline'],
-            rows: [
-              ['One-page site or campaign landing page', '25,000 – 60,000', '1 – 2 weeks'],
-              ['Business site, 5 to 8 pages, template-based', '50,000 – 120,000', '2 – 4 weeks'],
-              ['Business site, custom design, CMS-editable', '120,000 – 350,000', '4 – 8 weeks'],
-              ['E-commerce, up to ~100 products, local payments', '200,000 – 600,000', '6 – 12 weeks'],
-              ['E-commerce, large catalogue or multi-vendor', '600,000 – 2,000,000+', '3 – 6 months'],
-              ['Web application, dashboard, or booking platform', '500,000 – 3,000,000+', '3 – 9 months'],
-              ['Redesign of an existing site, content retained', '80,000 – 250,000', '3 – 6 weeks'],
-            ],
-          },
-          {
-            kind: 'p',
-            text: 'Two notes on reading this table. Ranges overlap because a small e-commerce build with two integrations can cost less than a content-heavy corporate site with original photography. And the timeline column is the honest constraint: a project quoted at eight weeks and demanded in three will either cost more or ship worse, and usually both.',
-          },
-        ],
-      },
-      {
         h: 'The costs that are not on the quote',
         id: 'running-costs',
         body: [
@@ -446,21 +419,18 @@ export const POSTS: BlogPost[] = [
             text: 'A website is a subscription pretending to be a purchase. The build is the largest single payment and the smallest share of the ten-year cost. Budget for the following every year, from the first year.',
           },
           {
-            kind: 'table',
-            head: ['Item', 'Typical annual cost (NPR)', 'Notes'],
-            rows: [
-              ['Domain (.com)', '1,500 – 2,500', 'Register it in your own name, not the agency’s'],
-              ['Domain (.com.np)', 'Free', 'Requires documentation through Mercantile'],
-              ['Shared hosting', '4,000 – 12,000', 'Adequate for a brochure site, not for e-commerce'],
-              ['VPS or managed hosting', '15,000 – 90,000', 'Needed once traffic or a database is real'],
-              ['SSL certificate', 'Free', 'Let’s Encrypt. Do not pay for this on a normal site'],
-              ['Maintenance and updates', '20,000 – 120,000', 'Security patches, backups, plugin updates, small edits'],
-              ['Email hosting', '3,000 – 15,000 per user', 'Google Workspace or Zoho, per mailbox'],
+            kind: 'list',
+            items: [
+              'The domain. Register it in your own name, not the agency’s. A .com.np requires documentation through Mercantile.',
+              'Hosting. Shared hosting is adequate for a brochure site, not for e-commerce. A VPS or managed hosting is needed once traffic or a database is real.',
+              'An SSL certificate. Let’s Encrypt covers a normal site, so do not pay extra for this.',
+              'Maintenance and updates: security patches, backups, plugin updates, and small edits.',
+              'Email hosting, usually Google Workspace or Zoho, billed per mailbox.',
             ],
           },
           {
             kind: 'p',
-            text: 'The maintenance line is the one most often skipped, and skipping it is how a site that cost three lakh becomes unusable in two years. An unpatched content-management install is compromised eventually, not hypothetically, and cleaning up a defaced or blacklisted site costs more than the year of maintenance would have.',
+            text: 'The maintenance line is the one most often skipped, and skipping it is how a site that was expensive to build becomes unusable in two years. An unpatched content-management install is compromised eventually, not hypothetically, and cleaning up a defaced or blacklisted site costs more than the year of maintenance would have.',
           },
           {
             kind: 'h3',
@@ -473,12 +443,12 @@ export const POSTS: BlogPost[] = [
         ],
       },
       {
-        h: 'What NPR 15,000 actually buys',
+        h: 'What the cheapest website actually buys',
         id: 'cheap',
         body: [
           {
             kind: 'p',
-            text: 'You will be offered a website for fifteen or twenty thousand rupees, and it is not a scam. It is a real deliverable with real limits, and for some businesses it is genuinely the correct choice. It is worth knowing precisely what the limits are.',
+            text: 'You will be offered a website for a small fraction of what a proper build costs, and it is not a scam. It is a real deliverable with real limits, and for some businesses it is genuinely the correct choice. It is worth knowing precisely what the limits are.',
           },
           {
             kind: 'list',
@@ -550,7 +520,7 @@ export const POSTS: BlogPost[] = [
     faqs: [
       {
         q: 'How much does a simple business website cost in Nepal?',
-        a: 'For a five to eight page site built on a well-chosen template, with your content placed properly and search foundations in place, expect NPR 50,000 to 120,000. A custom-designed version of the same site, with a CMS you can edit yourself, generally runs NPR 120,000 to 350,000.',
+        a: 'It depends mainly on whether the design is adapted from a well-chosen template or created from scratch, and whether you want to edit the content yourself. A five to eight page site on a good template, with your content placed properly and search foundations in place, is the most affordable route to a site that does its job. A custom design with a CMS costs more to build and gives you more room to grow. Send us the brief described above and we will give you an itemised quote, free and with no obligation.',
       },
       {
         q: 'Why do quotes for the same website vary so much?',
@@ -562,7 +532,7 @@ export const POSTS: BlogPost[] = [
       },
       {
         q: 'What are the yearly running costs after launch?',
-        a: 'Budget NPR 30,000 to 150,000 a year for a normal business site: domain, hosting, email, and maintenance. E-commerce sits higher because it needs real hosting and its payment integrations need testing whenever a gateway changes. The maintenance line is the one people cut, and it is the one that turns a working site into a rebuild.',
+        a: 'Every year you will pay for the domain, hosting, email, and maintenance, starting from the first year. E-commerce sits higher because it needs real hosting and its payment integrations need testing whenever a gateway changes. The maintenance line is the one people cut, and it is the one that turns a working site into a rebuild.',
       },
       {
         q: 'Should I pay in instalments?',
@@ -586,7 +556,7 @@ export const POSTS: BlogPost[] = [
     author: 'The Brilliant Ideas',
     authorRole: 'Digital agency in Biratnagar and Kathmandu',
     published: '2025-12-20',
-    updated: '2026-08-24',
+    updated: '2026-09-29',
     readTime: '13 min read',
     image: '/image-story/dhaka-band.webp',
     imageAlt:
@@ -651,7 +621,7 @@ export const POSTS: BlogPost[] = [
           {
             kind: 'note',
             title: 'The honest recommendation',
-            text: 'If you are unproven, start on a marketplace or on Instagram and Facebook with manual order taking. Prove that people want the product before spending six lakh on a platform. Nearly every failed store we have been asked to rescue was built before demand existed.',
+            text: 'If you are unproven, start on a marketplace or on Instagram and Facebook with manual order taking. Prove that people want the product before spending serious money on a platform. Nearly every failed store we have been asked to rescue was built before demand existed.',
           },
           {
             kind: 'p',
@@ -756,22 +726,16 @@ export const POSTS: BlogPost[] = [
         ],
       },
       {
-        h: 'What it costs and how long it takes',
+        h: 'What moves the cost and the timeline',
         id: 'cost',
         body: [
           {
-            kind: 'table',
-            head: ['Scope', 'Typical range (NPR)', 'Timeline'],
-            rows: [
-              ['WooCommerce store, up to ~100 products, one gateway', '200,000 – 400,000', '6 – 8 weeks'],
-              ['WooCommerce store, larger catalogue, multiple gateways, SMS', '400,000 – 700,000', '8 – 12 weeks'],
-              ['Custom store on a modern stack', '700,000 – 2,000,000', '3 – 5 months'],
-              ['Multi-vendor marketplace', '1,500,000 – 4,000,000+', '4 – 8 months'],
-            ],
+            kind: 'p',
+            text: 'Four things decide most of the quote for an online store: the platform, the size of the catalogue, the number of payment gateways, and whether more than one seller uses it. A WooCommerce store with around a hundred products and one gateway is the lightest build. Larger catalogues, several gateways, and SMS notifications add weeks. A custom store on a modern stack, or a multi-vendor marketplace, is a project measured in months rather than weeks.',
           },
           {
             kind: 'p',
-            text: 'Add to any of these the annual running cost, which for e-commerce is meaningfully higher than for a brochure site: real hosting rather than shared, maintenance that includes retesting payment flows when a gateway changes, and per-transaction gateway fees of roughly two to three and a half percent.',
+            text: 'Add to any of these the annual running cost, which for e-commerce is meaningfully higher than for a brochure site: real hosting rather than shared, maintenance that includes retesting payment flows when a gateway changes, and per-transaction gateway fees.',
           },
         ],
       },
@@ -779,7 +743,7 @@ export const POSTS: BlogPost[] = [
     faqs: [
       {
         q: 'How much does an e-commerce website cost in Nepal?',
-        a: 'A WooCommerce store with up to around a hundred products and one payment gateway typically runs NPR 200,000 to 400,000. Larger catalogues with several gateways and SMS notifications sit at NPR 400,000 to 700,000. A custom build on a modern stack starts around NPR 700,000. Budget separately for annual hosting, maintenance, and gateway transaction fees.',
+        a: 'It depends on the platform, the size of the catalogue, and how many payment gateways you need. A WooCommerce store with around a hundred products and one gateway is the most affordable starting point. Larger catalogues, several gateways, and SMS notifications cost more, and a custom build on a modern stack more again. Budget separately for annual hosting, maintenance, and gateway transaction fees, and ask for an itemised quote so you can see where the money goes.',
       },
       {
         q: 'Which payment gateway should I integrate first?',
@@ -815,7 +779,7 @@ export const POSTS: BlogPost[] = [
     author: 'The Brilliant Ideas',
     authorRole: 'Digital agency in Biratnagar and Kathmandu',
     published: '2025-12-05',
-    updated: '2026-08-24',
+    updated: '2026-09-29',
     readTime: '12 min read',
     image: '/image-story/danphe-flight.webp',
     imageAlt:
@@ -997,7 +961,7 @@ export const POSTS: BlogPost[] = [
       },
       {
         q: 'How much does performance optimisation cost?',
-        a: 'An audit with a prioritised, specific list of fixes typically runs NPR 20,000 to 50,000. Implementing them on an existing site is usually NPR 40,000 to 150,000 depending on how much of the problem is structural. If the slowness comes from the underlying platform choice rather than from configuration, a rebuild is sometimes genuinely cheaper than repeated optimisation.',
+        a: 'An audit with a prioritised, specific list of fixes is a small, fixed-scope piece of work. Implementing the fixes on an existing site costs more, and how much depends on how much of the problem is structural. If the slowness comes from the underlying platform choice rather than from configuration, a rebuild is sometimes genuinely cheaper than repeated optimisation.',
       },
       {
         q: 'Should I use AMP?',
