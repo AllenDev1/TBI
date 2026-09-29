@@ -26,11 +26,6 @@ export type ServiceDetail = {
    *  generic six-step process already lives on the /services index, and
    *  repeating it here would add words without answering anything. */
   process: { step: string; text: string }[];
-  /** Indicative price bands. Publishing these is a deliberate choice. "How much
-   *  does X cost in Nepal" is the highest-intent query in every one of these
-   *  categories and almost nobody in this market answers it on the page. */
-  pricing: { tier: string; range: string; timeline: string; fits: string }[];
-  pricingNote: string;
   faqs: { q: string; a: string }[];
   /** slugs from shared/data/projects.ts to cross-link as proof of work */
   relatedProjects: string[];
@@ -85,15 +80,6 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
       { step: 'Pre-launch checks', text: 'Real devices on real mobile data, forms tested end to end, the redirect map applied, structured data validated, and analytics installed before launch rather than after.' },
       { step: 'Launch & thirty days', text: 'We go live, submit the sitemap, and stay close for a month of small fixes at no charge. After that, maintenance is a choice rather than an obligation.' },
     ],
-    pricing: [
-      { tier: 'Landing page', range: 'NPR 25,000 – 60,000', timeline: '1 – 2 weeks', fits: 'One focused page for a campaign, launch, or lead capture.' },
-      { tier: 'Business website', range: 'NPR 50,000 – 120,000', timeline: '2 – 4 weeks', fits: 'Five to eight pages on a well-chosen template, with search foundations in place.' },
-      { tier: 'Custom design & CMS', range: 'NPR 120,000 – 350,000', timeline: '4 – 8 weeks', fits: 'Original design, editable content, and the depth to actually rank.' },
-      { tier: 'E-commerce', range: 'NPR 200,000 – 600,000', timeline: '6 – 12 weeks', fits: 'A real store with local payments, delivery zones, and order management.' },
-      { tier: 'Web application', range: 'NPR 500,000+', timeline: '3 months+', fits: 'Accounts, dashboards, booking, or anything where people log in.' },
-    ],
-    pricingNote:
-      'These are the bands we quote inside, not a price list. Budget separately for the annual running cost, roughly NPR 30,000 to 150,000 covering domain, hosting, email, and maintenance. If your budget sits below a band, tell us anyway: we would rather scope something honest that fits than pad a quote to whatever you eventually reveal.',
     relatedProjects: ['nepalinest', 'the-brilliant-canvas', 'pixeryhub'],
     closing: 'Every journey begins at the trailhead. Let’s build yours properly.',
   },
@@ -142,14 +128,6 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
       { step: 'Store preparation', text: 'Listings, screenshots, descriptions, privacy declarations, and data-safety forms. This is where most first submissions get rejected, so we treat it as part of the build.' },
       { step: 'Launch & monitoring', text: 'Submission, crash reporting, and analytics from day one. We watch the first fortnight closely, because that is when real usage finds what testing did not.' },
     ],
-    pricing: [
-      { tier: 'MVP, single platform', range: 'NPR 300,000 – 700,000', timeline: '6 – 10 weeks', fits: 'One clear job, done well, on Android or iOS. The honest way to test an idea.' },
-      { tier: 'Cross-platform app', range: 'NPR 600,000 – 1,500,000', timeline: '2 – 4 months', fits: 'Both stores from one codebase, with accounts and a backend.' },
-      { tier: 'Game', range: 'NPR 500,000 – 2,000,000', timeline: '3 – 6 months', fits: 'Depends almost entirely on art volume and whether it is multiplayer.' },
-      { tier: 'Platform app', range: 'NPR 1,500,000+', timeline: '4 months+', fits: 'Real-time chat, feeds, payments, moderation: a product rather than an app.' },
-    ],
-    pricingNote:
-      'The single largest cost driver is not the number of screens, it is whether the app needs a backend of its own. Add roughly NPR 15,000 to 60,000 a year for store accounts, server hosting, and the OS-update maintenance both platforms force on you annually whether you add features or not.',
     relatedProjects: ['nepaler', 'brilliant-chess', 'confidia'],
     closing: 'Your idea, in every pocket. Let’s take it to the stores.',
   },
@@ -198,14 +176,6 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
       { step: 'Guidelines', text: 'A practical rulebook: clear space, minimum sizes, what not to do, and worked examples. Written so a printer or a future agency can follow it without calling us.' },
       { step: 'Handover', text: 'Every source file, every export, full rights, and the templates your team will actually reach for on a Monday morning.' },
     ],
-    pricing: [
-      { tier: 'Logo only', range: 'NPR 25,000 – 60,000', timeline: '2 – 3 weeks', fits: 'A new business that needs a proper mark and the files to use it.' },
-      { tier: 'Core identity', range: 'NPR 70,000 – 180,000', timeline: '3 – 5 weeks', fits: 'Logo, palette, typography, and a short guideline document.' },
-      { tier: 'Full brand system', range: 'NPR 180,000 – 500,000', timeline: '6 – 10 weeks', fits: 'Strategy, naming, complete visual system, guidelines, and launch assets.' },
-      { tier: 'Rebrand', range: 'NPR 150,000 – 600,000', timeline: '6 – 12 weeks', fits: 'An established business with recognition to protect while it evolves.' },
-    ],
-    pricingNote:
-      'Naming, if you need it, is priced separately: it is research and legal checking as much as creative work. Printing, signage, and packaging production are quoted by suppliers rather than by us, and we are happy to brief them directly so nothing is lost in translation.',
     relatedProjects: ['nepaler', 'brilliant-chess', 'nepalinest'],
     closing: 'Be the flower on the hillside. Let’s make your brand unmistakable.',
   },
@@ -254,14 +224,6 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
       { step: 'Interface design', text: 'Full visual design with every state accounted for: loading, empty, error, and the screen with far more content than the mockup imagined.' },
       { step: 'Handover & support', text: 'A component-organised Figma file with tokens and specs, plus availability while your team builds, because the questions always come during implementation.' },
     ],
-    pricing: [
-      { tier: 'UX audit', range: 'NPR 30,000 – 80,000', timeline: '1 – 2 weeks', fits: 'An existing product and a prioritised list of what is losing you users.' },
-      { tier: 'Landing page or small site', range: 'NPR 40,000 – 100,000', timeline: '1 – 3 weeks', fits: 'A handful of screens designed properly, with responsive behaviour specified.' },
-      { tier: 'App or product design', range: 'NPR 150,000 – 500,000', timeline: '4 – 10 weeks', fits: 'Research, flows, prototype, and full interface design across the product.' },
-      { tier: 'Design system', range: 'NPR 200,000 – 600,000', timeline: '6 – 12 weeks', fits: 'A component library and token set for a team that ships continuously.' },
-    ],
-    pricingNote:
-      'We scope in screens and flows rather than in hours, so two quotes from us for the same product are comparable and neither drifts. Usability testing is priced separately because participant recruitment and incentives are a real cost, and it is the line item we most often recommend keeping.',
     relatedProjects: ['pixeryhub', 'confidia', 'the-brilliant-canvas'],
     closing: 'A path so clear it needs no signposts. Let’s design yours.',
   },
@@ -310,14 +272,6 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
       { step: 'Content, on a schedule', text: 'Service pages and guides written against the mapped queries. Publishing consistently matters more than publishing often, and both matter more than publishing cleverly.' },
       { step: 'Report & adjust', text: 'A monthly report on what moved, what did not, and what changes next. Written to be argued with rather than admired.' },
     ],
-    pricing: [
-      { tier: 'Technical audit', range: 'NPR 30,000 – 80,000', timeline: '1 – 2 weeks', fits: 'A one-off, prioritised diagnosis you can act on with any developer.' },
-      { tier: 'Audit & fix', range: 'NPR 60,000 – 200,000', timeline: '3 – 6 weeks', fits: 'We find the problems and then implement the fixes ourselves.' },
-      { tier: 'Growth retainer', range: 'NPR 25,000 – 80,000 / month', timeline: 'Ongoing, 6 months minimum', fits: 'Content, local SEO, link earning, and reporting. Where compounding actually happens.' },
-      { tier: 'Social & campaigns', range: 'NPR 20,000 – 60,000 / month', timeline: 'Ongoing', fits: 'Content calendars and paid campaigns, coordinated with the search work.' },
-    ],
-    pricingNote:
-      'We ask for six months on retainers, not to lock you in but because anything shorter cannot honestly be judged: a new page typically takes one to three months just to settle at its real position. Ad spend is separate and paid directly to the platform, never through us.',
     relatedProjects: ['nepalinest', 'nepaler', 'pixeryhub'],
     closing: 'Your story deserves to travel. Let’s carry it to every valley.',
   },
@@ -366,14 +320,6 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
       { step: 'Hardening', text: 'Security review, load testing, backups tested by actually restoring them, monitoring, and alerting. The unglamorous work that decides whether the system survives its second year.' },
       { step: 'Handover & maintenance', text: 'Documentation, a trained admin on your side, and every credential in your name. Then a maintenance plan if you want one, and a clean exit if you do not.' },
     ],
-    pricing: [
-      { tier: 'Discovery & specification', range: 'NPR 60,000 – 200,000', timeline: '2 – 4 weeks', fits: 'A costed, buildable spec you own, and can take to any developer including us.' },
-      { tier: 'Internal tool or dashboard', range: 'NPR 300,000 – 900,000', timeline: '6 – 12 weeks', fits: 'One workflow replaced properly: inventory, billing, bookings, reporting.' },
-      { tier: 'Business platform', range: 'NPR 900,000 – 3,000,000', timeline: '3 – 8 months', fits: 'Multiple roles, integrations, and processes in one system.' },
-      { tier: 'Ongoing maintenance', range: 'NPR 15,000 – 100,000 / month', timeline: 'Ongoing', fits: 'Monitoring, security patching, backups, and a fixed allowance for small changes.' },
-    ],
-    pricingNote:
-      'Custom software is the one service where we genuinely recommend starting with the discovery phase alone. You come out of it owning a specification and a real number, free to build it with us or with anyone. A fixed quote given before that work exists is a guess, and guesses on projects this size are how both sides end up unhappy.',
     relatedProjects: ['nepalinest', 'confidia', 'the-brilliant-canvas'],
     closing: 'Foundations like the mountains. Let’s build something that lasts.',
   },

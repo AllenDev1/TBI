@@ -192,53 +192,9 @@ useJsonLd(
       </div>
     </section>
 
-    <!-- ═══ Pricing — published deliberately; it is the first thing every
-         enquiry asks and almost nobody in this market answers it ═══ -->
-    <section class="bg-paper pb-16 sm:pb-20">
-      <ArtRidge fill="#FBF9F5" class="-mt-px h-14 -translate-y-full sm:h-20" />
-      <div class="container-site pt-12">
-        <Reveal class="text-center">
-          <p class="chapter justify-center">
-            What It Costs
-            <span class="font-devanagari text-base normal-case tracking-normal text-ink-faint" lang="ne">
-              · लागत
-            </span>
-          </p>
-          <h2 class="mx-auto mt-4 max-w-2xl font-display text-3xl font-black text-ink sm:text-4xl">
-            Straight answers on price
-          </h2>
-          <p class="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-ink-soft">
-            Most agencies here will not give you a number before a meeting. These are the
-            bands we actually quote inside, so you can tell whether we are worth the meeting.
-          </p>
-        </Reveal>
-
-        <div class="mx-auto mt-10 max-w-4xl space-y-4">
-          <Reveal v-for="(band, i) in detail.pricing" :key="band.tier" :delay="i * 50" as="article">
-            <div class="card-note rounded-2xl p-6">
-              <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-                <h3 class="font-display text-xl font-bold text-ink">{{ band.tier }}</h3>
-                <p class="font-display text-lg font-bold text-madder">{{ band.range }}</p>
-              </div>
-              <p class="mt-2 leading-relaxed text-ink-soft">{{ band.fits }}</p>
-              <p class="mt-3 text-sm font-semibold uppercase tracking-[0.14em] text-ink-faint">
-                {{ band.timeline }}
-              </p>
-            </div>
-          </Reveal>
-        </div>
-
-        <Reveal class="mx-auto mt-8 max-w-3xl">
-          <p class="text-center text-base italic leading-relaxed text-ink-faint">
-            {{ detail.pricingNote }}
-          </p>
-        </Reveal>
-      </div>
-    </section>
-
     <!-- ═══ Related work ═══ -->
-    <section v-if="related.length > 0" class="bg-paper-warm pb-16 sm:pb-20">
-      <ArtRidge fill="#F4EEE3" class="-mt-px h-14 -translate-y-full sm:h-20" />
+    <section v-if="related.length > 0" class="bg-paper pb-16 sm:pb-20">
+      <ArtRidge fill="#FBF9F5" class="-mt-px h-14 -translate-y-full sm:h-20" />
       <div class="container-site pt-12">
         <Reveal class="text-center">
           <p class="chapter justify-center">Proof of Work</p>
