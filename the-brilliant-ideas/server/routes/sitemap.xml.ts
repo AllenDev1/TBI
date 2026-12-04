@@ -15,8 +15,9 @@ const LAST_MODIFIED = {
   services: '2026-07-21',
   work: '2026-07-10',
   contact: '2026-07-10',
+  biratnagar: '2026-12-04',
   legal: '2026-07-01',
-  serviceDetail: '2026-07-21',
+  serviceDetail: '2026-12-04',
   projects: '2026-07-10',
   blog: '2026-08-24',
 };
@@ -30,6 +31,7 @@ export default defineEventHandler((event) => {
     { url: pageUrl('/services'), lastmod: LAST_MODIFIED.services, changefreq: 'monthly', priority: 0.9 },
     { url: pageUrl('/work'), lastmod: LAST_MODIFIED.work, changefreq: 'weekly', priority: 0.9 },
     { url: pageUrl('/contact'), lastmod: LAST_MODIFIED.contact, changefreq: 'monthly', priority: 0.8 },
+    { url: pageUrl('/biratnagar'), lastmod: LAST_MODIFIED.biratnagar, changefreq: 'monthly', priority: 0.9 },
     { url: pageUrl('/blog'), lastmod: LAST_MODIFIED.blog, changefreq: 'weekly', priority: 0.8 },
     { url: pageUrl('/privacy'), lastmod: LAST_MODIFIED.legal, changefreq: 'yearly', priority: 0.2 },
     { url: pageUrl('/terms'), lastmod: LAST_MODIFIED.legal, changefreq: 'yearly', priority: 0.2 },
