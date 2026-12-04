@@ -32,12 +32,18 @@ export type ServiceDetail = {
   closing: string;
 };
 
+/** What the shared <LandingPage> layout renders; SEO fields stay with the page. */
+export type LandingContent = Pick<
+  ServiceDetail,
+  'h1' | 'h1Accent' | 'intro' | 'deliverables' | 'whyUs' | 'process' | 'faqs' | 'relatedProjects' | 'closing'
+>;
+
 export const SERVICE_DETAILS: ServiceDetail[] = [
   {
     slug: 'web-design-development',
-    seoTitle: 'Web Design & Development in Nepal',
+    seoTitle: 'Website Design & Development Company in Nepal',
     seoDescription:
-      'Professional web design and development in Nepal. The Brilliant Ideas builds fast, SEO-ready websites, web apps, and e-commerce stores with Next.js and React, from Biratnagar and Kathmandu.',
+      'Website design and development company in Nepal. The Brilliant Ideas builds fast, SEO-ready business websites, web apps, and e-commerce stores, from Biratnagar and Kathmandu.',
     h1: 'Web design & development',
     h1Accent: 'in Nepal.',
     heroImage: '/image-story/mountain-path.webp',
@@ -85,9 +91,9 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
   },
   {
     slug: 'mobile-apps',
-    seoTitle: 'Mobile App Development in Nepal',
+    seoTitle: 'Mobile App Development Company in Nepal',
     seoDescription:
-      'Android and iOS app development in Nepal. The Brilliant Ideas designs and ships native-quality mobile apps, from games and social platforms to AI products, from Biratnagar and Kathmandu.',
+      'Mobile app development company in Nepal building Android and iOS apps for local businesses and for overseas teams that outsource to Nepal. Design, build, and store launch.',
     h1: 'Mobile app development',
     h1Accent: 'in Nepal.',
     intro: [
@@ -119,6 +125,7 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
       { q: 'How long does app store review take?', a: 'Google Play is usually a few hours to three days for a first submission. Apple is typically one to three days but rejects first submissions far more often, most commonly over account deletion, privacy labels, or unclear in-app purchases. We build to their guidelines rather than discovering them at review, which is most of why our submissions clear quickly.' },
       { q: 'What do you build the apps with?', a: 'Flutter and React Native for cross-platform work, which is the majority of what clients need, and native Kotlin or Swift where a feature genuinely demands it. We will explain the trade-off in your specific case rather than defaulting to whatever we used last.' },
       { q: 'Can you add payments to the app?', a: 'Yes. In-app purchases and subscriptions through Google Play and the App Store, or eSewa, Khalti, and Fonepay for anything sold outside the store rules. Note that both stores take a commission on digital goods and are strict about routing around it, so which path applies depends on what you are selling.' },
+      { q: 'Do you work with overseas companies that outsource app development to Nepal?', a: 'Yes. Nepal runs on UTC+5:45, so our afternoon overlaps the European morning and our morning overlaps the afternoon in Australia and East Asia; teams in the Americas usually work with an early or late handover. We work in English, inside your own project tools, with the code in a repository you own from the first commit and the intellectual property assigned to you in the contract. Our journal has a full guide to outsourcing development to Nepal.' },
     ],
     process: [
       { step: 'Idea to first version', text: 'The hardest and most valuable conversation: deciding what version one does not do. We push hard here, because a smaller launch that reaches real users teaches you more than a complete one that ships six months late.' },
@@ -181,9 +188,9 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
   },
   {
     slug: 'ui-ux-design',
-    seoTitle: 'UI/UX Design Services in Nepal',
+    seoTitle: 'UI/UX Design Company in Nepal',
     seoDescription:
-      'UI/UX design services in Nepal. The Brilliant Ideas designs research-driven interfaces for websites, mobile apps, and software: intuitive products people navigate by instinct.',
+      'UI/UX design company in Nepal. The Brilliant Ideas designs research-driven interfaces for websites, mobile apps, and software: intuitive products people navigate by instinct.',
     h1: 'UI/UX design',
     h1Accent: 'people navigate by instinct.',
     intro: [
@@ -229,9 +236,9 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
   },
   {
     slug: 'digital-marketing',
-    seoTitle: 'SEO & Digital Marketing Services in Nepal',
+    seoTitle: 'SEO & Digital Marketing Agency in Nepal',
     seoDescription:
-      'SEO and digital marketing services in Nepal. The Brilliant Ideas grows your search rankings, content, and campaigns. Honest, search-first marketing from Biratnagar and Kathmandu.',
+      'SEO and digital marketing agency in Nepal: technical SEO, local SEO and Google Maps, content, and campaigns that bring real customers. Honest, search-first marketing from Biratnagar and Kathmandu.',
     h1: 'SEO & digital marketing',
     h1Accent: 'in Nepal.',
     intro: [
@@ -277,9 +284,9 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
   },
   {
     slug: 'software-development',
-    seoTitle: 'Custom Software Development in Nepal',
+    seoTitle: 'Custom Software Development Company in Nepal',
     seoDescription:
-      'Custom software development in Nepal: APIs, dashboards, business systems, and e-commerce platforms built to scale. The Brilliant Ideas, a software company in Biratnagar and Kathmandu.',
+      'Custom software development company in Nepal: business systems, APIs, dashboards, and platforms built to scale, for Nepali businesses and overseas teams. Based in Biratnagar and Kathmandu.',
     h1: 'Custom software development',
     h1Accent: 'built to stand for ages.',
     intro: [
@@ -311,6 +318,7 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
       { q: 'What happens if we stop working together?', a: 'You keep the repository, the documentation, the infrastructure accounts, and the credentials, because they were yours throughout. We write a handover document and we will brief the incoming team. Any agency that cannot answer this question comfortably is describing a dependency rather than a partnership.' },
       { q: 'How do you handle changes to the scope mid-project?', a: 'Openly, and with a number attached before anything is built. Requirements genuinely change as people see the software working, and pretending otherwise is how projects go wrong. What we will not do is absorb changes silently and then present a surprise invoice, or build something we know is wrong because it was in the original document.' },
       { q: 'Can you integrate with the systems we already use?', a: 'Usually, yes. Payment gateways, accounting packages, inventory systems, SMS gateways, and CRMs are routine work. The honest caveat is that integrations are only as reliable as the API on the other side, and some local systems have none, in which case we are looking at file exchange or screen automation and should say so before quoting.' },
+      { q: 'Can overseas companies use you as an offshore development team?', a: 'Yes, either for a defined project or as an ongoing team working inside your sprint process. The practical questions are the ones worth asking any offshore partner: how many hours your working day overlaps with ours (Nepal is UTC+5:45), who owns the repository and the cloud accounts (you, from day one), how the intellectual property is assigned (in writing, in the contract), and what happens at handover. We answer each of those before you sign anything.' },
     ],
     process: [
       { step: 'Map the actual workflow', text: 'We sit with the people who will use the thing and watch how the work happens now, including the spreadsheet nobody mentioned. This is where most of the real requirements live.' },

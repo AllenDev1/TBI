@@ -194,7 +194,13 @@ const year = new Date().getFullYear();
             </h2>
             <ul class="mt-4 space-y-2.5 text-himal-mist">
               <li v-for="office in SITE.offices" :key="office.city">
-                <span class="text-himal-snow">{{ office.city }}</span> — {{ office.address }}
+                <!-- a city with its own landing page links to it -->
+                <NuxtLink
+                  v-if="office.city === 'Biratnagar'"
+                  to="/biratnagar"
+                  class="text-himal-snow transition-colors hover:text-sunrise-bright"
+                >{{ office.city }}</NuxtLink>
+                <span v-else class="text-himal-snow">{{ office.city }}</span> — {{ office.address }}
               </li>
               <li>
                 <a :href="`mailto:${SITE.email}`" class="transition-colors [overflow-wrap:anywhere] hover:text-sunrise-bright">

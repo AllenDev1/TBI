@@ -342,7 +342,7 @@ export const POSTS: BlogPost[] = [
     slug: 'website-cost-nepal',
     h1: 'What a website actually costs',
     h1Accent: 'in Nepal.',
-    seoTitle: 'How Much Does a Website Cost in Nepal?',
+    seoTitle: 'Website Cost in Nepal: What Drives the Price',
     seoDescription:
       'What drives the cost of a website in Nepal: the six factors that move a quote, the annual running costs nobody mentions, and how to brief agencies so their quotes are comparable.',
     excerpt:
@@ -364,6 +364,8 @@ export const POSTS: BlogPost[] = [
       'e-commerce website cost Nepal',
       'website development price Kathmandu',
       'how much does a website cost in Nepal',
+      'website design price in Nepal',
+      'website development cost in Nepal',
     ],
     intro: [
       'A doko holds exactly as much as the weaving allows. You can see, before anything is loaded into it, whether it was made to carry a harvest or to look reasonable in a shop window. Websites are priced the same way and judged the same way, and the difference is almost never visible in the quote.',
@@ -970,6 +972,232 @@ export const POSTS: BlogPost[] = [
     ],
     relatedServices: ['web-design-development', 'digital-marketing'],
     closing: 'Speed is everything you chose not to carry. Let’s find out what your site is carrying.',
+  },
+  {
+    slug: 'outsource-software-development-nepal',
+    h1: 'Outsourcing development',
+    h1Accent: 'to Nepal.',
+    seoTitle: 'Outsourcing App & Software Development to Nepal: A Guide',
+    seoDescription:
+      'A practical guide for overseas companies outsourcing app, web, and software development to Nepal: time-zone overlap, the working calendar, contracts and IP, payments, and choosing a team.',
+    excerpt:
+      'What overseas companies should know before outsourcing app or software development to Nepal: how the time zone really works, the calendar you plan around, contracts and payments, and how to tell a good team from a good pitch.',
+    category: 'Outsourcing',
+    ne: 'साझेदारी',
+    author: 'The Brilliant Ideas',
+    authorRole: 'Digital agency in Biratnagar and Kathmandu',
+    published: '2026-12-04',
+    updated: '2026-12-04',
+    readTime: '11 min read',
+    image: '/image-story/newari-woodcarver.webp',
+    imageAlt:
+      'A watercolour of an elderly Newar woodcarver in a dhaka topi chiselling a lattice window frame, a finished carved window behind him',
+    keywords: [
+      'outsource software development Nepal',
+      'outsource mobile app development Nepal',
+      'offshore development team Nepal',
+      'hire developers in Nepal',
+      'software outsourcing Nepal',
+      'IT outsourcing Nepal',
+    ],
+    intro: [
+      'Nepali craftsmen have worked for distant patrons for centuries. In the thirteenth century the Newar artisan Araniko travelled to the court of Kublai Khan, and the White Stupa he designed still stands in Beijing. Much closer to our own time, the pagoda carved in Nepal for World Expo 88 still stands on Brisbane’s South Bank. Careful work for someone far away is an old Nepali trade.',
+      'Software is the newest version of it. This guide is for companies in Europe, Australia, the Gulf, and Asia weighing up outsourcing app, web, or software development to Nepal: how the time zone actually works, the calendar you will plan around, how contracts and payments are handled, and how to tell a good team from a good sales pitch. We are a Nepali agency, so read it knowing that. We have tried to write the version we would want if we were on your side of the table.',
+    ],
+    sections: [
+      {
+        h: 'Why companies look at Nepal',
+        id: 'why-nepal',
+        body: [
+          {
+            kind: 'p',
+            text: 'Cost is usually what starts the conversation, and it should never be what ends it. A cheaper team that has to be replaced halfway through is the most expensive option available. The better reasons to look at Nepal are the ones that still hold once the price is set aside.',
+          },
+          {
+            kind: 'list',
+            items: [
+              'A young, technical workforce. Nepal’s universities and colleges produce a steady supply of computing graduates, and a generation of them has grown up building for international clients and products.',
+              'English as the working language. Code, documentation, tickets, and meetings in the software industry here run in English as a matter of course.',
+              'A time zone between East and West. Nepal sits close enough to Europe, the Gulf, and Asia that a real overlap in the working day is normal rather than heroic.',
+              'Teams that stay. In a smaller industry, a good company’s reputation travels quickly, and the better firms keep engineers for years rather than months. Ask about tenure, because it varies.',
+            ],
+          },
+          {
+            kind: 'note',
+            title: 'The honest trade-off',
+            text: 'Nepal’s software industry is far smaller than India’s or Eastern Europe’s. You will find excellent generalist web, mobile, and backend teams; you will find fewer specialists in niches like embedded systems or high-frequency trading. Vet for the specific skill you need rather than assuming it.',
+          },
+        ],
+      },
+      {
+        h: 'The time zone, in practice',
+        id: 'time-zone',
+        body: [
+          {
+            kind: 'p',
+            text: 'Nepal runs on UTC+5:45, one of the few time zones offset by forty-five minutes, and it does not observe daylight saving. Your overlap therefore shifts by an hour when your own clocks change. Assuming a 10:00 to 18:00 working day in Nepal, the overlap looks like this:',
+          },
+          {
+            kind: 'table',
+            head: ['Where you are', 'Overlap with a Nepal working day', 'When it falls for you'],
+            rows: [
+              ['UK and Ireland', 'About 3 to 4 hours', 'Your morning'],
+              ['Central Europe', 'About 4 to 5 hours', 'Your morning'],
+              ['The Gulf', 'Most of the day', 'Your working day'],
+              ['Singapore and Malaysia', 'About 5 to 6 hours', 'Your late morning and afternoon'],
+              ['Japan and Korea', 'About 4 to 5 hours', 'Your afternoon'],
+              ['Eastern Australia', 'About 2 to 3 hours', 'Your afternoon'],
+              ['North America', 'Little or none', 'An early-morning or evening call'],
+            ],
+          },
+          {
+            kind: 'p',
+            text: 'Three or four shared hours is plenty for a well-run project. Spend them on conversations, decisions, and demos, and let the rest of the day be focused building time on both sides. Teams that try to work entirely synchronously across a time zone end up with neither good meetings nor good focus.',
+          },
+        ],
+      },
+      {
+        h: 'The calendar you will plan around',
+        id: 'calendar',
+        body: [
+          {
+            kind: 'p',
+            text: 'Saturday is the weekly holiday in Nepal, and many software companies that work with overseas clients run a Monday to Friday week instead so that their days line up with yours. Ask which week your team keeps; it is a reasonable thing to agree in the contract.',
+          },
+          {
+            kind: 'p',
+            text: 'The festivals matter more than the weekends. Dashain and Tihar fall between late September and November and are the country’s biggest holidays: expect a quiet stretch of a week or more around Dashain in particular. Their dates move each year with the lunar calendar, so ask for the holiday calendar at kickoff and plan releases around it, exactly as you would plan around Christmas.',
+          },
+          {
+            kind: 'p',
+            text: 'You will also notice that Nepal officially uses the Bikram Sambat calendar, roughly 56 to 57 years ahead of the Gregorian one, and that the fiscal year starts in mid-July. Contracts and invoices with overseas clients are normally written in Gregorian dates, so this rarely affects you beyond the occasional confusing date on a government document.',
+          },
+        ],
+      },
+      {
+        h: 'Choosing an engagement model',
+        id: 'models',
+        body: [
+          {
+            kind: 'p',
+            text: 'There are three common ways to work with a Nepali team, and the right one depends on how settled your requirements are and how much product management you can provide yourself.',
+          },
+          {
+            kind: 'table',
+            head: ['Model', 'Works when', 'Watch out for'],
+            rows: [
+              ['Fixed-scope project', 'The requirements are clear and stable: a defined app, a website, a migration', 'Change becomes a negotiation, so a scope that is still moving will fight the contract'],
+              ['Dedicated team', 'You have an ongoing product and a roadmap, and want the same people every month', 'It needs a product owner on your side, or the team will build exactly what was asked rather than what was needed'],
+              ['Individual developers', 'You have an engineering team and need extra hands inside it', 'You carry the management load, and quality depends entirely on your own processes'],
+            ],
+          },
+          {
+            kind: 'note',
+            title: 'Start with something small and real',
+            text: 'Whatever model you choose, make the first piece of work a short, paid, genuinely useful milestone rather than a test task. Two to four weeks of real work tells you more about communication, code quality, and honesty than any number of sales calls.',
+          },
+        ],
+      },
+      {
+        h: 'Contracts, IP, and ownership',
+        id: 'contracts',
+        body: [
+          {
+            kind: 'p',
+            text: 'The risk in outsourcing is almost never the country. It is the vendor, and most of the protection comes from a handful of clauses and habits agreed before work starts.',
+          },
+          {
+            kind: 'list',
+            items: [
+              'Intellectual property assigned to you in writing, on payment, covering code, designs, and documentation. Not licensed: assigned.',
+              'The repository lives in your organisation’s account from the first commit, with the team invited as collaborators. You never need to ask for your own code.',
+              'Cloud, app store, domain, and third-party accounts are registered to your company. A vendor holding these is holding your product hostage, however friendly the relationship.',
+              'A register of open-source dependencies and their licences, so nothing incompatible with your business model slips in.',
+              'Confidentiality terms, and a clear statement of which jurisdiction’s law governs the contract.',
+              'A handover clause: documentation, a briefing for whoever comes next, and a notice period. The best time to agree how a relationship ends is before it starts.',
+            ],
+          },
+        ],
+      },
+      {
+        h: 'Paying a team in Nepal',
+        id: 'payments',
+        body: [
+          {
+            kind: 'p',
+            text: 'Nepali software companies normally invoice overseas clients in US dollars, euros, pounds, or Australian dollars, and are paid by international bank transfer into their bank in Nepal. The company handles the local side of receiving foreign currency; from your side it is an ordinary supplier invoice.',
+          },
+          {
+            kind: 'p',
+            text: 'One practical surprise: PayPal does not operate for receiving payments in Nepal, so do not plan around it. Agree the currency, the bank details, and who bears transfer fees in the contract, and expect a transfer to take a few working days to land.',
+          },
+          {
+            kind: 'p',
+            text: 'Tie payments to delivered, working software rather than to the calendar. Milestones you can log into and test protect both sides: you pay for progress you have seen, and the team is never left waiting on payment for work that was accepted weeks ago.',
+          },
+        ],
+      },
+      {
+        h: 'How to choose a team',
+        id: 'choosing',
+        body: [
+          {
+            kind: 'p',
+            text: 'Every agency website, including ours, says roughly the same things. These are the checks that separate the ones who can deliver from the ones who can describe delivery.',
+          },
+          {
+            kind: 'steps',
+            items: [
+              'Use something they have shipped. A live app you can download or a site you can load tells you more than a portfolio of screenshots.',
+              'Talk to the engineer who would lead your project, not only to sales. Ask them to explain a past technical decision and what they would do differently.',
+              'Ask how many hours of the day the team will overlap with you, and who exactly attends your calls.',
+              'Ask what they would leave out of your first version. A team that only ever adds scope is selling hours, not outcomes.',
+              'Ask to speak to a past client in a time zone like yours, and ask that client what went wrong and how it was handled.',
+              'Check how they handle change: what happens, in writing, when you want something the original scope did not include.',
+              'Start with a short paid milestone and judge the communication as much as the code.',
+            ],
+          },
+        ],
+      },
+      {
+        h: 'What makes it work week to week',
+        id: 'working',
+        body: [
+          {
+            kind: 'p',
+            text: 'The outsourced projects that go well look remarkably similar, wherever the team is. Written requirements that a new person could follow. A single accountable lead on each side. A demo of working software every one or two weeks. Decisions recorded where everyone can find them, rather than buried in a chat thread.',
+          },
+          {
+            kind: 'p',
+            text: 'The ones that go badly also look alike. The overseas team is treated as a ticket queue, told what to build but never why, and so it builds exactly what the ticket said. Share the why. A team that understands your customers will catch the problems in your specification before they become problems in your product.',
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Is it safe to outsource software development to Nepal?',
+        a: 'The risk sits with the vendor rather than the country. Choose a team with shipped work you can verify, keep the repository and every account in your own name from day one, assign the intellectual property to your company in the contract, and start with a short paid milestone. Those four habits protect you anywhere in the world.',
+      },
+      {
+        q: 'What time zone is Nepal in?',
+        a: 'Nepal Standard Time is UTC+5:45, and Nepal does not observe daylight saving time. That gives a working-day overlap of roughly three to five hours with the UK and Europe, most of the day with the Gulf, and a few hours with Singapore, Japan, and eastern Australia.',
+      },
+      {
+        q: 'How do I pay a software company in Nepal?',
+        a: 'By international bank transfer against an invoice, usually in US dollars or your own currency. PayPal does not operate for receiving payments in Nepal, so do not plan around it. Agree the currency and who pays transfer fees in the contract.',
+      },
+      {
+        q: 'Do Nepali developers work in English?',
+        a: 'Yes. In the software industry, code, documentation, tickets, and meetings are in English as standard, and teams working with overseas clients are used to written, asynchronous communication.',
+      },
+      {
+        q: 'What does it cost to outsource development to Nepal?',
+        a: 'Less than equivalent work in Western Europe, North America, or Australia, but the honest answer depends on scope, seniority, and the engagement model. Choose on track record and communication first and price second, because a cheap team that has to be replaced is the most expensive choice you can make. Ask for an itemised proposal so quotes are comparable.',
+      },
+    ],
+    relatedServices: ['mobile-apps', 'software-development'],
+    closing: 'Carved here, standing far away. Let’s build something worth shipping.',
   },
 ];
 

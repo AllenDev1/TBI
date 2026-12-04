@@ -118,7 +118,7 @@ export default defineNuxtConfig({
       // belt-and-braces guarantee that a page with no inbound link still ships.
       routes: [
         '/',
-        ...['about', 'services', 'work', 'contact', 'blog', 'privacy', 'terms'].map((p) => `/${p}/`),
+        ...['about', 'services', 'work', 'contact', 'blog', 'privacy', 'terms', 'biratnagar'].map((p) => `/${p}/`),
         '/404.html',
         '/sitemap.xml',
         '/robots.txt',
