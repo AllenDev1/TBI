@@ -3,7 +3,7 @@ import { SITE } from '#shared/data/site';
 
 usePageSeo('/terms', {
   title: 'Terms of Service',
-  description: 'Terms of service for using The Brilliant Ideas website and services.',
+  description: 'The terms for using The Brilliant Ideas website: acceptable use, intellectual property, how our service proposals work, downloads, and limits of liability.',
   robots: 'index, follow',
 });
 </script>

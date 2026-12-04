@@ -3,7 +3,7 @@ import { SITE } from '#shared/data/site';
 
 usePageSeo('/privacy', {
   title: 'Privacy Policy',
-  description: 'How The Brilliant Ideas collects, uses, and protects your personal information.',
+  description: 'How The Brilliant Ideas collects, uses, and protects your personal information, how we use cookies and advertising, and the rights you have over your data.',
   robots: 'index, follow',
 });
 </script>

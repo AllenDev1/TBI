@@ -3,6 +3,9 @@ export type Project = {
   title: string;
   tagline: string;
   description: string;
+  /** Meta description, for when `description` (also shown on the page) is too
+   *  short for search results. Aim for 140 to 160 characters. */
+  seoDescription?: string;
   longDescription: string;
   /** Cover image shown on the work listing. Replace with fresh screenshots later. */
   image: string;
@@ -87,6 +90,8 @@ export const PROJECTS: Project[] = [
     tagline: 'Share your moments, find your people',
     description:
       "Nepal's own social network: a feed, short-form Clips, Adda discussions, and messaging, built for Nepali conversation.",
+    seoDescription:
+      "Case study: Nepaler, Nepal's own social network with a feed, short-form Clips, Adda discussions, and messaging, designed and built by The Brilliant Ideas.",
     longDescription:
       'Nepaler is a social platform made for Nepal, a space for open dialogue, community, and free expression. It has grown from a feed and profiles into a full network carrying short-form Clips, Adda discussion rooms, direct messaging, and a Market Prices section that no platform designed abroad would ever think to build.',
     image: '/works/Jestha.webp',
@@ -209,6 +214,8 @@ export const PROJECTS: Project[] = [
     tagline: 'Inspiring pixels for inspired people',
     description:
       'A platform offering free 4K/HD wallpapers, live backgrounds, and digital creative tools.',
+    seoDescription:
+      'Case study: PixeryHub, a platform for free 4K and HD wallpapers, live backgrounds, and creative tools on the web and Android, built by The Brilliant Ideas.',
     longDescription:
       'PixeryHub brings free 4K and HD wallpapers, live backgrounds, and handy digital tools to a global audience, available on the web and as an Android app on the Play Store.',
     image: '/works/pixeryhub/image1.webp',
@@ -261,6 +268,8 @@ export const PROJECTS: Project[] = [
     tagline: 'Master the game, your way',
     description:
       'A fully-featured chess game with online multiplayer, local play, and Bluetooth connectivity.',
+    seoDescription:
+      'Case study: The Brilliant Chess, our own mobile chess game with online multiplayer, pass-and-play, and Bluetooth matches that work with no internet at all.',
     longDescription:
       'The Brilliant Chess is our own product, a polished mobile chess experience built from the ground up. Play online against friends, pass-and-play locally, or connect over Bluetooth when there is no internet at all. Designed for everyone from casual players to club regulars.',
     image: '/works/chess/1.webp',
@@ -313,6 +322,8 @@ export const PROJECTS: Project[] = [
     tagline: 'Build confidence for real connection',
     description:
       'An AI-powered confidence coach that helps you practice conversations and connect for real.',
+    seoDescription:
+      'Case study: Confidia, an AI confidence coach app with a message assistant, daily challenges, and a confidence score, designed and built by The Brilliant Ideas.',
     longDescription:
       'Confidia is a personal confidence coach in your pocket. An AI message assistant helps you find the right words, daily challenges build social courage step by step, and a confidence score tracks your progress over time — so real conversations stop feeling scary.',
     image: '/works/confidia/confidia-feature.webp',
@@ -363,6 +374,8 @@ export const PROJECTS: Project[] = [
     tagline: 'Brilliant minds, brilliant puzzles',
     description:
       'A clean, fast sudoku game with five difficulty levels, from novice to expert.',
+    seoDescription:
+      'Case study: Brilliant Sudoku, our own sudoku app with five difficulty levels graded by solving technique, unlimited undo, notes, and a distraction-free board.',
     longDescription:
       'Brilliant Sudoku is puzzling without the clutter: five difficulty levels from novice to expert, unlimited undo, notes, and a distraction-free board that gets out of the way of your thinking.',
     image: '/works/sudoku/sudoku-feature.webp',
@@ -408,6 +421,8 @@ export const PROJECTS: Project[] = [
     tagline: 'Your marketplace, reimagined',
     description:
       'An eCommerce platform offering a diverse marketplace for new and used products in Nepal.',
+    seoDescription:
+      'Case study: NepaliNest, a web marketplace for new and used products in Nepal with simple listings and Nepali wallet payments, built by The Brilliant Ideas.',
     longDescription:
       'NepaliNest is a marketplace built for Nepali buyers and sellers, with new and used products, simple listings, and a shopping experience designed around local needs.',
     image: '/works/nn/nn1.webp',
@@ -450,6 +465,8 @@ export const PROJECTS: Project[] = [
     tagline: 'Design in three dimensions',
     description:
       'A t-shirt design studio with immersive 3D visualization powered by Three.js.',
+    seoDescription:
+      'Case study: The Brilliant Canvas, a browser-based t-shirt design studio where you drag, rotate, and recolor a design on a live 3D model, built with Three.js.',
     longDescription:
       'The Brilliant Canvas lets anyone design a t-shirt and see it in real time on an interactive 3D model. Drag, rotate, recolor, and export, all in the browser.',
     image: '/works/tbc/tbc3.webp',
