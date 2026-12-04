@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { SITE } from '#shared/data/site';
+import { pageUrl } from '#shared/data/site';
 import { PROJECTS } from '#shared/data/projects';
 
 const url = usePageSeo('/work', {
@@ -15,7 +15,7 @@ useJsonLd({
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Home', item: SITE.url },
+    { '@type': 'ListItem', position: 1, name: 'Home', item: pageUrl('/') },
     { '@type': 'ListItem', position: 2, name: 'Work', item: url },
   ],
 });

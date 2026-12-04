@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { SITE } from '#shared/data/site';
+import { SITE, pageUrl } from '#shared/data/site';
 
 const DEFAULT_TITLE = 'The Brilliant Ideas: Web, App & Software Agency in Nepal';
 
@@ -41,7 +41,7 @@ useSeoMeta({
   robots: 'index, follow',
   ogType: 'website',
   ogLocale: 'en_US',
-  ogUrl: SITE.url,
+  ogUrl: pageUrl('/'),
   ogSiteName: SITE.name,
   ogTitle: DEFAULT_TITLE,
   ogDescription: SITE.description,
@@ -66,7 +66,7 @@ const organizationSchema = {
   '@type': ['Organization', 'ProfessionalService'],
   '@id': `${SITE.url}/#organization`,
   name: SITE.name,
-  url: SITE.url,
+  url: pageUrl('/'),
   logo: `${SITE.url}/logo.svg`,
   image: `${SITE.url}/og-image.jpg`,
   description: SITE.description,
@@ -103,7 +103,7 @@ const websiteSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
   '@id': `${SITE.url}/#website`,
-  url: SITE.url,
+  url: pageUrl('/'),
   name: SITE.name,
   publisher: { '@id': `${SITE.url}/#organization` },
 };

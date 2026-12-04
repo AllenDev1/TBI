@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { SITE } from '#shared/data/site';
+import { pageUrl } from '#shared/data/site';
 import { TEAM, MASCOT } from '#shared/data/team';
 
 const url = usePageSeo('/about', {
@@ -16,7 +16,7 @@ useJsonLd({
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Home', item: SITE.url },
+    { '@type': 'ListItem', position: 1, name: 'Home', item: pageUrl('/') },
     { '@type': 'ListItem', position: 2, name: 'About', item: url },
   ],
 });

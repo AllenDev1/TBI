@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { SITE, SERVICES } from '#shared/data/site';
+import { SITE, pageUrl, SERVICES } from '#shared/data/site';
 import { PROJECTS } from '#shared/data/projects';
 import { getServiceDetail } from '#shared/data/service-details';
 
@@ -56,8 +56,8 @@ useJsonLd(
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE.url },
-      { '@type': 'ListItem', position: 2, name: 'Services', item: `${SITE.url}/services` },
+      { '@type': 'ListItem', position: 1, name: 'Home', item: pageUrl('/') },
+      { '@type': 'ListItem', position: 2, name: 'Services', item: pageUrl('/services') },
       { '@type': 'ListItem', position: 3, name: service?.title ?? detail.seoTitle, item: url },
     ],
   },

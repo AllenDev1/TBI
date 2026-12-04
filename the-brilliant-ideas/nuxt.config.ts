@@ -91,32 +91,48 @@ export default defineNuxtConfig({
     ...Object.fromEntries(
       Object.entries(GONE_POSTS).map(([slug, service]) => [
         `/blog/${slug}`,
-        { prerender: false, redirect: { to: `/services/${service}`, statusCode: 301 } },
+        { prerender: false, redirect: { to: `/services/${service}/`, statusCode: 301 } },
       ]),
     ),
     // JESTHA rebranded to Nepaler in 2026. /work/jestha is an indexed URL, so
     // the case study moved rather than disappeared.
-    '/work/jestha': { prerender: false, redirect: { to: '/work/nepaler', statusCode: 301 } },
+    '/work/jestha': { prerender: false, redirect: { to: '/work/nepaler/', statusCode: 301 } },
   },
 
   nitro: {
     prerender: {
       crawlLinks: true,
-      // The crawler also follows <link rel="preload"> hrefs. On Netlify those
-      // point at the Image CDN, which only exists at the edge, not at build time.
-      ignore: ['/.netlify/'],
+      ignore: [
+        // The crawler also follows <link rel="preload"> hrefs. On Netlify those
+        // point at the Image CDN, which only exists at the edge, not at build time.
+        '/.netlify/',
+        // Pages live at `/path/`. Nuxt also queues the bare `/path` form, which
+        // renders into the same `path/index.html` a second time (and races on
+        // the payload cache on Windows), so only slashed or file paths prerender.
+        (route: string) => {
+          const path = route.split('?')[0]!;
+          return path !== '/' && !path.endsWith('/') && !/\.\w+$/.test(path);
+        },
+      ],
       // crawlLinks finds the dynamic routes on its own; listing them is a
       // belt-and-braces guarantee that a page with no inbound link still ships.
       routes: [
         '/',
+        ...['about', 'services', 'work', 'contact', 'blog', 'privacy', 'terms'].map((p) => `/${p}/`),
         '/404.html',
         '/sitemap.xml',
         '/robots.txt',
-        ...SERVICE_DETAILS.map((s) => `/services/${s.slug}`),
-        ...PROJECTS.map((p) => `/work/${p.slug}`),
-        ...POSTS.map((p) => `/blog/${p.slug}`),
+        ...SERVICE_DETAILS.map((s) => `/services/${s.slug}/`),
+        ...PROJECTS.map((p) => `/work/${p.slug}/`),
+        ...POSTS.map((p) => `/blog/${p.slug}/`),
       ],
     },
+  },
+
+  // Pages are served at `/path/` (see pageUrl in shared/data/site.ts), so
+  // internal links carry the slash too instead of linking to a 301.
+  experimental: {
+    defaults: { nuxtLink: { trailingSlash: 'append' } },
   },
 
   typescript: { strict: true },

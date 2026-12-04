@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { SITE } from '#shared/data/site';
+import { SITE, pageUrl } from '#shared/data/site';
 import { PROJECTS, getProject } from '#shared/data/projects';
 
 const route = useRoute();
@@ -67,8 +67,8 @@ useJsonLd(
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE.url },
-      { '@type': 'ListItem', position: 2, name: 'Work', item: `${SITE.url}/work` },
+      { '@type': 'ListItem', position: 1, name: 'Home', item: pageUrl('/') },
+      { '@type': 'ListItem', position: 2, name: 'Work', item: pageUrl('/work') },
       { '@type': 'ListItem', position: 3, name: project.title, item: url },
     ],
   },
