@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { SITE, SERVICES } from '#shared/data/site';
+import { SITE, pageUrl, SERVICES } from '#shared/data/site';
 import { POSTS_BY_DATE, getPost } from '#shared/data/blog';
 
 const route = useRoute();
@@ -69,8 +69,8 @@ useJsonLd(
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE.url },
-      { '@type': 'ListItem', position: 2, name: 'Journal', item: `${SITE.url}/blog` },
+      { '@type': 'ListItem', position: 1, name: 'Home', item: pageUrl('/') },
+      { '@type': 'ListItem', position: 2, name: 'Journal', item: pageUrl('/blog') },
       { '@type': 'ListItem', position: 3, name: post.seoTitle, item: url },
     ],
   },

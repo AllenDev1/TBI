@@ -1,4 +1,4 @@
-import { SITE } from '#shared/data/site';
+import { pageUrl } from '#shared/data/site';
 import { PROJECTS } from '#shared/data/projects';
 import { SERVICE_DETAILS } from '#shared/data/service-details';
 import { POSTS } from '#shared/data/blog';
@@ -25,25 +25,25 @@ const escape = (s: string) => s.replace(/&/g, '&amp;');
 
 export default defineEventHandler((event) => {
   const staticPages: Entry[] = [
-    { url: SITE.url, lastmod: LAST_MODIFIED.home, changefreq: 'weekly', priority: 1 },
-    { url: `${SITE.url}/about`, lastmod: LAST_MODIFIED.about, changefreq: 'monthly', priority: 0.8 },
-    { url: `${SITE.url}/services`, lastmod: LAST_MODIFIED.services, changefreq: 'monthly', priority: 0.9 },
-    { url: `${SITE.url}/work`, lastmod: LAST_MODIFIED.work, changefreq: 'weekly', priority: 0.9 },
-    { url: `${SITE.url}/contact`, lastmod: LAST_MODIFIED.contact, changefreq: 'monthly', priority: 0.8 },
-    { url: `${SITE.url}/blog`, lastmod: LAST_MODIFIED.blog, changefreq: 'weekly', priority: 0.8 },
-    { url: `${SITE.url}/privacy`, lastmod: LAST_MODIFIED.legal, changefreq: 'yearly', priority: 0.2 },
-    { url: `${SITE.url}/terms`, lastmod: LAST_MODIFIED.legal, changefreq: 'yearly', priority: 0.2 },
+    { url: pageUrl('/'), lastmod: LAST_MODIFIED.home, changefreq: 'weekly', priority: 1 },
+    { url: pageUrl('/about'), lastmod: LAST_MODIFIED.about, changefreq: 'monthly', priority: 0.8 },
+    { url: pageUrl('/services'), lastmod: LAST_MODIFIED.services, changefreq: 'monthly', priority: 0.9 },
+    { url: pageUrl('/work'), lastmod: LAST_MODIFIED.work, changefreq: 'weekly', priority: 0.9 },
+    { url: pageUrl('/contact'), lastmod: LAST_MODIFIED.contact, changefreq: 'monthly', priority: 0.8 },
+    { url: pageUrl('/blog'), lastmod: LAST_MODIFIED.blog, changefreq: 'weekly', priority: 0.8 },
+    { url: pageUrl('/privacy'), lastmod: LAST_MODIFIED.legal, changefreq: 'yearly', priority: 0.2 },
+    { url: pageUrl('/terms'), lastmod: LAST_MODIFIED.legal, changefreq: 'yearly', priority: 0.2 },
   ];
 
   const servicePages: Entry[] = SERVICE_DETAILS.map((service) => ({
-    url: `${SITE.url}/services/${service.slug}`,
+    url: pageUrl(`/services/${service.slug}`),
     lastmod: LAST_MODIFIED.serviceDetail,
     changefreq: 'monthly',
     priority: 0.9,
   }));
 
   const projectPages: Entry[] = PROJECTS.map((project) => ({
-    url: `${SITE.url}/work/${project.slug}`,
+    url: pageUrl(`/work/${project.slug}`),
     lastmod: LAST_MODIFIED.projects,
     changefreq: 'monthly',
     priority: 0.7,
@@ -52,7 +52,7 @@ export default defineEventHandler((event) => {
   // `updated` rather than `published`: the date a page last genuinely changed is
   // the only lastModified signal Google has any reason to trust.
   const blogPages: Entry[] = POSTS.map((post) => ({
-    url: `${SITE.url}/blog/${post.slug}`,
+    url: pageUrl(`/blog/${post.slug}`),
     lastmod: post.updated,
     changefreq: 'monthly',
     priority: 0.7,

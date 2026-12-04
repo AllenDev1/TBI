@@ -17,6 +17,14 @@ export const SITE = {
   },
 };
 
+/**
+ * Absolute URL of a page, in the exact form the host serves it. Pages are
+ * prerendered as `/path/index.html`, so Netlify answers at `/path/` and
+ * 301s `/path` there. Canonicals, og:url, the sitemap and structured data
+ * must all name the `/path/` form, or each one points Google at a redirect.
+ */
+export const pageUrl = (path: string) => `${SITE.url}${path.endsWith('/') ? path : `${path}/`}`;
+
 export const SERVICES = [
   {
     slug: 'web-design-development',

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { SITE } from '#shared/data/site';
+import { SITE, pageUrl } from '#shared/data/site';
 import { POSTS_BY_DATE } from '#shared/data/blog';
 
 const DESCRIPTION = 'Practical, long-form writing on web development, SEO, pricing, and e-commerce in Nepal.';
@@ -26,7 +26,7 @@ useJsonLd(
       '@type': 'BlogPosting',
       headline: post.seoTitle,
       description: post.excerpt,
-      url: `${SITE.url}/blog/${post.slug}`,
+      url: pageUrl(`/blog/${post.slug}`),
       datePublished: post.published,
       dateModified: post.updated,
       author: { '@id': `${SITE.url}/#organization` },
@@ -36,7 +36,7 @@ useJsonLd(
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE.url },
+      { '@type': 'ListItem', position: 1, name: 'Home', item: pageUrl('/') },
       { '@type': 'ListItem', position: 2, name: 'Journal', item: url },
     ],
   },

@@ -1,5 +1,5 @@
 import type { UseSeoMetaInput } from '@unhead/vue';
-import { SITE } from '#shared/data/site';
+import { pageUrl } from '#shared/data/site';
 
 type SeoMeta = UseSeoMetaInput;
 
@@ -13,7 +13,7 @@ type SeoMeta = UseSeoMetaInput;
  * @returns     the absolute URL, handy for structured data
  */
 export function usePageSeo(path: string, meta: SeoMeta = {}) {
-  const url = path === '/' ? SITE.url : `${SITE.url}${path}`;
+  const url = pageUrl(path);
 
   useSeoMeta({ ogUrl: url, ...meta });
   useHead({ link: [{ rel: 'canonical', href: url }] });
