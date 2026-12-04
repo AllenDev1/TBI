@@ -132,6 +132,75 @@ export const PROJECTS: Project[] = [
     iosLink: 'https://apps.apple.com/us/app/jestha/id6767431345',
   },
   {
+    // Our own product. Student and parent screens are the store captures from
+    // the NepEdu repo (nepedu-mobile/store-assets/play/raw-screens); the two
+    // teacher screens are the ones nepedu.com itself shows. All demo-school
+    // data. Claims below are limited to what nepedu.com and the store
+    // listings say has shipped.
+    slug: 'nepedu',
+    brand: { bg: '#243B7A', fg: '#FAF7E6' },
+    frameIcon: '/works/nepedu/nepedu-icon.webp',
+    frame: 'window',
+    appMeta: {
+      icon: '/works/nepedu/nepedu-icon.webp',
+      category: 'Education',
+      developer: 'The Brilliant Ideas',
+      language: 'EN',
+    },
+    title: 'NepEdu',
+    tagline: 'Your whole school, in one app',
+    description:
+      'A school management platform built for Nepal: admissions, attendance, exams, fees, accounting, and payroll on the web, with an app for students, parents, and teachers.',
+    longDescription:
+      'NepEdu runs a Nepali school or college from one place. Admissions, attendance, exams and results, fees, accounting, payroll, library, and transport live on the web, the Nepali calendar is built in rather than bolted on, and the iPhone and Android app puts the school day in the pocket of every student, parent, and teacher. Gyanu, its AI assistant, drafts the routine paperwork for staff to approve.',
+    image: '/works/nepedu/nepedu-feature.webp',
+    gallery: [
+      '/works/nepedu/n1-timetable.webp',
+      '/works/nepedu/n2-home.webp',
+      '/works/nepedu/n3-results.webp',
+      '/works/nepedu/n4-fees.webp',
+      '/works/nepedu/teacher-home.webp',
+      '/works/nepedu/teacher-register.webp',
+      '/works/nepedu/n5-homework.webp',
+      '/works/nepedu/n6-attendance.webp',
+      '/works/nepedu/n7-notices.webp',
+      '/works/nepedu/n8-calendar.webp',
+      '/works/nepedu/n9-leave.webp',
+    ],
+    tags: ['SaaS Platform', 'Mobile App'],
+    date: 'June 2026',
+    year: 2026,
+    caseStudy: {
+      projectType: 'School management platform: web, Android and iOS',
+      role: 'Our own product: research, product design, full-stack development, mobile apps, infrastructure',
+      challenge: [
+        'Most Nepali schools still run on paper registers, Excel files, and a desktop accounting package, with a parents’ Viber group doing the job of a communication system. The school software that does exist is usually either built abroad, so it thinks in the Gregorian calendar and someone else’s grading rules, or built cheaply here, and holds children’s records with little thought for who can see them.',
+        'The brief we set ourselves was a platform a principal could switch to without fear: one that speaks Bikram Sambat natively, handles the way Nepali institutions actually charge fees and grade exams, prepares what the government asks for, and treats the safety of a school’s data as the product rather than a feature.',
+      ],
+      approach: [
+        'We designed around one student record that follows a child from admission to graduation, and built every module onto it. Attendance, exams and results, fees, certificates, ID cards, library, and transport all read and write the same record rather than keeping copies that drift apart.',
+        'Nepal is in the foundations rather than the settings. Dates are Bikram Sambat throughout, fees and accounts follow how Nepali institutions keep their books, and the government’s IEMIS reporting is prepared from the records a school already keeps instead of being retyped every year.',
+        'Switching had to be painless, so importing was built as a first-class feature: a school brings its records in from Excel and its books in from Tally, or our team moves the data for them, free. A platform that is hard to join is not one a cautious principal will choose.',
+        'Permissions are enforced on the server, identically for every client, and the mobile app is designed to match the web rather than to be a cut-down companion, because in Nepal the phone is the computer for most of the people who run and attend a school.',
+      ],
+      outcome: [
+        'NepEdu is live at nepedu.com, built for schools, colleges and +2s, coaching centres, language and training institutes, CTEVT and technical institutions, and academies. The mobile app is on the App Store and Google Play, bringing the timetable, homework, results, attendance, fees, notices, calendar, leave, and library to students and parents, and the day’s classes, the attendance register, and leave requests to teachers.',
+        'Gyanu, the platform’s AI assistant, answers questions about a school’s own numbers and drafts homework, exam questions, and report comments for teachers to approve. Alongside the platform sit free tools for anyone: a Nepali date converter, a GPA calculator, and guides to IEMIS reporting.',
+        'It is the largest product we have built, and the one that taught us most about software that holds other people’s records. The import pipeline, the permission model, and the care around data safety now inform every system we build for clients.',
+      ],
+      highlights: [
+        { title: 'One record, admission to graduation', text: 'Every module reads and writes the same student record, so attendance, results, fees, and certificates never disagree with each other.' },
+        { title: 'Bikram Sambat at the core', text: 'Nepali dates throughout rather than a converted display layer, with fee and grading rules that match how Nepali institutions actually work.' },
+        { title: 'Switching made painless', text: 'Records in from Excel, books in from Tally, and free migration by our team, so the effort of changing systems is no longer the reason to stay put.' },
+        { title: 'Gyanu drafts, staff approve', text: 'An AI assistant that drafts homework, questions, and report comments for a teacher to check before anything reaches a student.' },
+      ],
+      stack: ['Django & Django REST Framework', 'PostgreSQL', 'Redis', 'React & TypeScript', 'React Native (Expo)', 'Next.js', 'Docker'],
+    },
+    externalLink: 'https://nepedu.com/',
+    appLink: 'https://play.google.com/store/apps/details?id=com.nepedu.app',
+    iosLink: 'https://apps.apple.com/np/app/nepedu/id6819157113',
+  },
+  {
     slug: 'pixeryhub',
     brand: { bg: '#1B1C20', fg: '#F5F2EC' },
     frameIcon: '/works/pixeryhub/ph-logo.webp',
