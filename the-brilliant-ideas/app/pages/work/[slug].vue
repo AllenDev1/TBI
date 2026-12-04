@@ -53,11 +53,13 @@ const acts = project.caseStudy
     ]
   : [];
 
+const metaDescription = project.seoDescription ?? project.description;
+
 const url = usePageSeo(`/work/${project.slug}`, {
   title: `${project.title}: ${project.tagline}`,
-  description: project.description,
+  description: metaDescription,
   ogTitle: `${project.title} | The Brilliant Ideas`,
-  ogDescription: project.description,
+  ogDescription: metaDescription,
   ogType: 'article',
   ogImage: { url: `${SITE.url}${project.image}`, alt: project.title },
 });
