@@ -96,7 +96,9 @@ const organizationSchema = {
     contactType: 'customer service',
     availableLanguage: ['English', 'Nepali'],
   },
-  sameAs: Object.values(SITE.social),
+  // Twitter is left out: SITE.social.twitter is a personal account, and
+  // sameAs should list only profiles that are the organization itself.
+  sameAs: [SITE.social.linkedin, SITE.social.instagram, SITE.social.facebook],
 };
 
 const websiteSchema = {
