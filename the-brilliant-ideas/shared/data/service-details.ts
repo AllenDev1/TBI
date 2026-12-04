@@ -135,7 +135,7 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
       { step: 'Store preparation', text: 'Listings, screenshots, descriptions, privacy declarations, and data-safety forms. This is where most first submissions get rejected, so we treat it as part of the build.' },
       { step: 'Launch & monitoring', text: 'Submission, crash reporting, and analytics from day one. We watch the first fortnight closely, because that is when real usage finds what testing did not.' },
     ],
-    relatedProjects: ['nepaler', 'brilliant-chess', 'confidia'],
+    relatedProjects: ['nepedu', 'nepaler', 'brilliant-chess'],
     closing: 'Your idea, in every pocket. Let’s take it to the stores.',
   },
   {
@@ -328,7 +328,7 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
       { step: 'Hardening', text: 'Security review, load testing, backups tested by actually restoring them, monitoring, and alerting. The unglamorous work that decides whether the system survives its second year.' },
       { step: 'Handover & maintenance', text: 'Documentation, a trained admin on your side, and every credential in your name. Then a maintenance plan if you want one, and a clean exit if you do not.' },
     ],
-    relatedProjects: ['nepalinest', 'confidia', 'the-brilliant-canvas'],
+    relatedProjects: ['nepedu', 'nepalinest', 'confidia'],
     closing: 'Foundations like the mountains. Let’s build something that lasts.',
   },
 ];
