@@ -328,7 +328,7 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
       { step: 'Hardening', text: 'Security review, load testing, backups tested by actually restoring them, monitoring, and alerting. The unglamorous work that decides whether the system survives its second year.' },
       { step: 'Handover & maintenance', text: 'Documentation, a trained admin on your side, and every credential in your name. Then a maintenance plan if you want one, and a clean exit if you do not.' },
     ],
-    relatedProjects: ['nepedu', 'nepalinest', 'confidia'],
+    relatedProjects: ['nepedu', 'myhrhouse', 'nepalinest'],
     closing: 'Foundations like the mountains. Let’s build something that lasts.',
   },
 ];
