@@ -14,6 +14,10 @@ export type Project = {
   gallery: string[];
   /** Landscape web screens, shown in browser-window frames on the case study. */
   webShots?: string[];
+  /** Tablet (iPad) screens, shown in tablet frames on the case study. */
+  tabletShots?: string[];
+  /** Finished brand artwork (store banners and the like), shown wide on the case study. */
+  keyArt?: { src: string; alt: string }[];
   tags: string[];
   date: string;
   year: number;
@@ -80,6 +84,11 @@ export type Film = {
   poster: string;
   title: string;
   orientation: 'landscape' | 'portrait';
+  /** 'sting': a short silent logo animation that plays once when scrolled
+   *  into view and rests on its last frame (the poster), on `ground`, the
+   *  clip's own background colour. Default 'film': a player with controls. */
+  kind?: 'film' | 'sting';
+  ground?: string;
 };
 
 export const PROJECTS: Project[] = [
@@ -125,6 +134,23 @@ export const PROJECTS: Project[] = [
       '/works/nepaler/n08-adda.webp',
       '/works/nepaler/n09-dashboard.webp',
       '/works/nepaler/n10-market.webp',
+    ],
+    tabletShots: ['/works/nepaler/ipad-clips.webp', '/works/nepaler/ipad-profile.webp', '/works/nepaler/ipad-market.webp'],
+    keyArt: [
+      {
+        src: '/works/nepaler/key-art-made-for-nepal.webp',
+        alt: 'Nepaler App Store artwork: "The social app made for Nepal" beside two phones showing the feed, under a line of prayer flags',
+      },
+    ],
+    films: [
+      {
+        src: '/works/nepaler/launch-intro.mp4',
+        poster: '/works/nepaler/launch-intro-poster.webp',
+        title: 'The launch intro',
+        orientation: 'landscape',
+        kind: 'sting',
+        ground: '#F7F8FB',
+      },
     ],
     tags: ['Mobile App', 'Social Platform'],
     date: 'April 2023',
