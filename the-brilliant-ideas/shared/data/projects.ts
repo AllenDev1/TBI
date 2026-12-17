@@ -9,8 +9,11 @@ export type Project = {
   longDescription: string;
   /** Cover image shown on the work listing. Replace with fresh screenshots later. */
   image: string;
-  /** Detail-page gallery. Add new screenshots here as they are ready. */
+  /** Detail-page gallery of phone (portrait) screens. The first three form the
+   *  fanned trio on tiles and the case-study stage. */
   gallery: string[];
+  /** Landscape web screens, shown in browser-window frames on the case study. */
+  webShots?: string[];
   tags: string[];
   date: string;
   year: number;
@@ -39,7 +42,12 @@ export type Project = {
   /** Apple App Store link */
   iosLink?: string;
   apkLink?: string;
-  video?: string;
+  /** Films shown on the case-study page, in order. `poster` is a frame of the
+   *  film itself; `orientation` decides the stage it plays on. */
+  films?: Film[];
+  /** 'feature' projects fill the big square mosaic on /work; 'more' projects
+   *  (thinner on imagery for now) sit in the quieter row beneath it. */
+  tier: 'feature' | 'more';
   /** Which Nepali craft frames the hero shot on the case-study page:
    *  'window' (carved Newari window — portrait/mobile shots) or
    *  'thangka' (silk scroll — web/landscape shots). */
@@ -67,6 +75,13 @@ export type Project = {
   };
 };
 
+export type Film = {
+  src: string;
+  poster: string;
+  title: string;
+  orientation: 'landscape' | 'portrait';
+};
+
 export const PROJECTS: Project[] = [
   {
     // Rebranded from JESTHA to Nepaler in 2026; jestha.com now 301s to
@@ -78,6 +93,7 @@ export const PROJECTS: Project[] = [
     // iphone-captures), all seeded demo accounts; the cover is its Play
     // feature graphic.
     slug: 'nepaler',
+    tier: 'feature',
     brand: { bg: '#14595F', fg: '#EDF7F6' },
     frameIcon: '/works/nepaler/nepaler-icon.webp',
     frame: 'window',
@@ -150,6 +166,11 @@ export const PROJECTS: Project[] = [
     // data. Claims below are limited to what nepedu.com and the store
     // listings say has shipped.
     slug: 'nepedu',
+    tier: 'feature',
+    films: [
+      { src: '/works/nepedu/gyanu-demo.mp4', poster: '/works/nepedu/gyanu-demo-poster.webp', title: 'Gyanu drafts, staff approve', orientation: 'landscape' },
+      { src: '/works/nepedu/parent-app.mp4', poster: '/works/nepedu/parent-app-poster.webp', title: 'The school in a parent’s pocket', orientation: 'landscape' },
+    ],
     brand: { bg: '#243B7A', fg: '#FAF7E6' },
     frameIcon: '/works/nepedu/nepedu-icon.webp',
     frame: 'window',
@@ -219,6 +240,7 @@ export const PROJECTS: Project[] = [
     // (docs/promo), re-encoded at 720p. All demo-company data. The employee
     // app has no store listing yet: add appLink / iosLink once it is published.
     slug: 'myhrhouse',
+    tier: 'feature',
     brand: { bg: '#4A0E16', fg: '#FFF1EE' },
     frameIcon: '/works/myhrhouse/myhrhouse-icon.webp',
     frame: 'window',
@@ -243,6 +265,8 @@ export const PROJECTS: Project[] = [
       '/works/myhrhouse/m5-payslip.webp',
       '/works/myhrhouse/m2-check-out.webp',
       '/works/myhrhouse/m4-leave.webp',
+    ],
+    webShots: [
       '/works/myhrhouse/w1-payroll.webp',
       '/works/myhrhouse/w2-attendance-register.webp',
       '/works/myhrhouse/w3-employees.webp',
@@ -278,10 +302,16 @@ export const PROJECTS: Project[] = [
       stack: ['Node.js & Express', 'Prisma & PostgreSQL', 'React, Vite & Tailwind', 'React Native (Expo)', 'Astro', 'Docker & Caddy'],
     },
     externalLink: 'https://myhrhouse.com/',
-    video: '/works/myhrhouse/promo.mp4',
+    films: [
+      { src: '/works/myhrhouse/promo.mp4', poster: '/works/myhrhouse/promo-poster.webp', title: 'The promo film', orientation: 'portrait' },
+    ],
   },
   {
     slug: 'pixeryhub',
+    tier: 'feature',
+    films: [
+      { src: '/works/pixeryhub/birthday-wish.mp4', poster: '/works/pixeryhub/birthday-wish-poster.webp', title: 'A birthday wish, sent in any chat', orientation: 'portrait' },
+    ],
     brand: { bg: '#1B1C20', fg: '#F5F2EC' },
     frameIcon: '/works/pixeryhub/ph-logo.webp',
     frame: 'window',
@@ -299,6 +329,8 @@ export const PROJECTS: Project[] = [
       '/works/pixeryhub/ph-ios2.webp',
       '/works/pixeryhub/ph-ios3.webp',
       '/works/pixeryhub/image1.webp',
+    ],
+    webShots: [
       '/works/pixeryhub/image2.webp',
       '/works/pixeryhub/image3.webp',
       '/works/pixeryhub/image4.webp',
@@ -336,6 +368,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: 'brilliant-chess',
+    tier: 'feature',
     brand: { bg: '#B94E12', fg: '#FFF4EA' },
     frameIcon: '/works/chess/icon-without-bg.webp',
     frame: 'window',
@@ -385,10 +418,13 @@ export const PROJECTS: Project[] = [
       stack: ['Cross-platform mobile', 'Realtime multiplayer', 'Bluetooth peer-to-peer', 'On-device game engine'],
     },
     apkLink: '/works/chess/the-brilliant-chess.apk',
-    video: '/works/chess/promo.mp4',
+    films: [
+      { src: '/works/chess/promo.mp4', poster: '/works/chess/promo-poster.webp', title: 'The launch film', orientation: 'landscape' },
+    ],
   },
   {
     slug: 'confidia',
+    tier: 'feature',
     brand: { bg: '#2E5E4E', fg: '#F0F5EF' },
     frameIcon: '/works/confidia/confidia-logo.webp',
     frame: 'window',
@@ -441,6 +477,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: 'brilliant-sudoku',
+    tier: 'more',
     brand: { bg: '#C05A10', fg: '#FFF4EA' },
     frameIcon: '/works/sudoku/sudoku-logo.webp',
     frame: 'window',
@@ -490,6 +527,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: 'nepalinest',
+    tier: 'more',
     brand: { bg: '#233242', fg: '#EFF3F6' },
     frame: 'thangka',
     title: 'NepaliNest',
@@ -501,7 +539,8 @@ export const PROJECTS: Project[] = [
     longDescription:
       'NepaliNest is a marketplace built for Nepali buyers and sellers, with new and used products, simple listings, and a shopping experience designed around local needs.',
     image: '/works/nn/nn1.webp',
-    gallery: ['/works/nn/nn1.webp', '/works/nn/nn2.webp', '/works/nn/nn3.webp', '/works/nn/nn4.webp'],
+    gallery: ['/works/nn/nn2.webp'],
+    webShots: ['/works/nn/nn1.webp', '/works/nn/nn3.webp', '/works/nn/nn4.webp'],
     tags: ['E-commerce', 'Web App'],
     date: 'April 2021',
     year: 2021,
@@ -534,6 +573,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: 'the-brilliant-canvas',
+    tier: 'more',
     brand: { bg: '#3B3455', fg: '#F2F0F7' },
     frame: 'thangka',
     title: 'The Brilliant Canvas',
@@ -545,7 +585,8 @@ export const PROJECTS: Project[] = [
     longDescription:
       'The Brilliant Canvas lets anyone design a t-shirt and see it in real time on an interactive 3D model. Drag, rotate, recolor, and export, all in the browser.',
     image: '/works/tbc/tbc3.webp',
-    gallery: ['/works/tbc/tbc3.webp', '/works/tbc/TBC2.webp', '/works/tbc/tbc4.webp', '/works/tbc/tbc1.webp'],
+    gallery: ['/works/tbc/tbc1.webp'],
+    webShots: ['/works/tbc/tbc3.webp', '/works/tbc/TBC2.webp', '/works/tbc/tbc4.webp'],
     tags: ['3D Design', 'Web App'],
     date: 'April 2022',
     year: 2022,
