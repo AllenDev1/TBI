@@ -73,13 +73,16 @@ export const PROJECTS: Project[] = [
     // nepaler.com. The old /work/jestha URL is redirected in nuxt.config.ts (routeRules).
     // Note the app store listings are still published under the Jestha name,
     // which is why the copy below mentions both.
+    // Screens are the raw iPhone release-build captures of the 2026-11 store
+    // set (dream-jestha: mobile-app-jestha/store-assets/screenshots/
+    // iphone-captures), all seeded demo accounts; the cover is its Play
+    // feature graphic.
     slug: 'nepaler',
     brand: { bg: '#14595F', fg: '#EDF7F6' },
-    frameIcon: '/works/jestha/nepaler-icon.webp',
+    frameIcon: '/works/nepaler/nepaler-icon.webp',
     frame: 'window',
-    frameShot: '/works/jestha/jestha-framecrop.webp',
     appMeta: {
-      icon: '/works/jestha/nepaler-icon.webp',
+      icon: '/works/nepaler/nepaler-icon.webp',
       ageRating: '13+',
       category: 'Social Networking',
       developer: 'The Brilliant Ideas',
@@ -94,14 +97,18 @@ export const PROJECTS: Project[] = [
       "Case study: Nepaler, Nepal's own social network with a feed, short-form Clips, Adda discussions, and messaging, designed and built by The Brilliant Ideas.",
     longDescription:
       'Nepaler is a social platform made for Nepal, a space for open dialogue, community, and free expression. It has grown from a feed and profiles into a full network carrying short-form Clips, Adda discussion rooms, direct messaging, and a Market Prices section that no platform designed abroad would ever think to build.',
-    image: '/works/Jestha.webp',
+    image: '/works/nepaler/nepaler-feature.webp',
     gallery: [
-      '/works/jestha/j1.webp',
-      '/works/jestha/j2.webp',
-      '/works/jestha/j3.webp',
-      '/works/jestha/j4.webp',
-      '/works/jestha/j5.webp',
-      '/works/jestha/j6.webp',
+      '/works/nepaler/n01-story.webp',
+      '/works/nepaler/n02-home.webp',
+      '/works/nepaler/n03-brand.webp',
+      '/works/nepaler/n04-clips.webp',
+      '/works/nepaler/n05-private.webp',
+      '/works/nepaler/n06-shop.webp',
+      '/works/nepaler/n07-chat.webp',
+      '/works/nepaler/n08-adda.webp',
+      '/works/nepaler/n09-dashboard.webp',
+      '/works/nepaler/n10-market.webp',
     ],
     tags: ['Mobile App', 'Social Platform'],
     date: 'April 2023',
