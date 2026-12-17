@@ -1,15 +1,24 @@
 <script setup lang="ts">
 /**
  * A short silent logo animation (a "sting"). It plays once when it scrolls
- * into view and then rests on its last frame, which is also its poster, so
- * the panel always ends on the finished mark. Readers who ask for reduced
- * motion only ever see the poster. A quiet Replay button plays it again.
+ * into view and then rests on its finished mark, which is also its poster.
+ * `src` is an mp4, or an animated SVG that runs once (its poster is the still
+ * emblem). Readers who ask for reduced motion only ever see the poster. A
+ * quiet Replay button plays it again.
  */
 const props = defineProps<{ src: string; poster: string; title: string; ground: string }>();
 
+const isSvg = props.src.endsWith('.svg');
+const stage = useTemplateRef<HTMLElement>('stage');
 const video = useTemplateRef<HTMLVideoElement>('video');
+/** bumped on each play: a fresh SVG document restarts its CSS animation */
+const run = ref(0);
 
 function play() {
+  if (isSvg) {
+    run.value++;
+    return;
+  }
   const el = video.value;
   if (!el) return;
   el.currentTime = 0;
@@ -17,7 +26,7 @@ function play() {
 }
 
 onMounted(() => {
-  const el = video.value;
+  const el = stage.value;
   if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const observer = new IntersectionObserver(
     (entries) => {
@@ -34,15 +43,27 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="relative overflow-hidden rounded-[1.75rem] border border-ink/10" :style="{ background: props.ground }">
+  <div
+    ref="stage"
+    class="relative flex aspect-[3/2] items-center justify-center overflow-hidden rounded-[1.75rem] border border-ink/10"
+    :style="{ background: props.ground }"
+  >
+    <img
+      v-if="isSvg"
+      :key="run"
+      :src="run ? `${props.src}?run=${run}` : props.poster"
+      :alt="props.title"
+      class="h-[58%] w-auto"
+    >
     <video
+      v-else
       ref="video"
       muted
       playsinline
       preload="auto"
       :poster="props.poster"
       :aria-label="props.title"
-      class="mx-auto block aspect-[3/2] w-full max-w-[720px] object-cover"
+      class="h-[86%] w-full object-contain"
     >
       <source :src="props.src" type="video/mp4">
     </video>

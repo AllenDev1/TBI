@@ -84,9 +84,10 @@ export type Film = {
   poster: string;
   title: string;
   orientation: 'landscape' | 'portrait';
-  /** 'sting': a short silent logo animation that plays once when scrolled
-   *  into view and rests on its last frame (the poster), on `ground`, the
-   *  clip's own background colour. Default 'film': a player with controls. */
+  /** 'sting': a short silent logo animation (mp4, or an animated SVG that
+   *  runs once) that plays when scrolled into view and rests on its finished
+   *  mark (the poster), on `ground`, the clip's own background colour.
+   *  Default 'film': a player with controls. */
   kind?: 'film' | 'sting';
   ground?: string;
 };
@@ -194,6 +195,14 @@ export const PROJECTS: Project[] = [
     slug: 'nepedu',
     tier: 'feature',
     films: [
+      {
+        src: '/works/nepedu/logo-intro.mp4',
+        poster: '/works/nepedu/logo-intro-poster.webp',
+        title: 'The logo intro',
+        orientation: 'landscape',
+        kind: 'sting',
+        ground: '#FFFFFF',
+      },
       { src: '/works/nepedu/gyanu-demo.mp4', poster: '/works/nepedu/gyanu-demo-poster.webp', title: 'Gyanu drafts, staff approve', orientation: 'landscape' },
       { src: '/works/nepedu/parent-app.mp4', poster: '/works/nepedu/parent-app-poster.webp', title: 'The school in a parent’s pocket', orientation: 'landscape' },
     ],
@@ -329,6 +338,14 @@ export const PROJECTS: Project[] = [
     },
     externalLink: 'https://myhrhouse.com/',
     films: [
+      {
+        src: '/works/myhrhouse/emblem-build.svg',
+        poster: '/works/myhrhouse/emblem-still.svg',
+        title: 'The emblem, built',
+        orientation: 'landscape',
+        kind: 'sting',
+        ground: '#FFF1EE',
+      },
       { src: '/works/myhrhouse/promo.mp4', poster: '/works/myhrhouse/promo-poster.webp', title: 'The promo film', orientation: 'portrait' },
     ],
   },
