@@ -75,11 +75,11 @@ export const PROJECTS: Project[] = [
     // which is why the copy below mentions both.
     slug: 'nepaler',
     brand: { bg: '#14595F', fg: '#EDF7F6' },
-    frameIcon: '/works/jestha/logo.webp',
+    frameIcon: '/works/jestha/nepaler-icon.webp',
     frame: 'window',
     frameShot: '/works/jestha/jestha-framecrop.webp',
     appMeta: {
-      icon: '/works/jestha/logo.webp',
+      icon: '/works/jestha/nepaler-icon.webp',
       ageRating: '13+',
       category: 'Social Networking',
       developer: 'The Brilliant Ideas',
