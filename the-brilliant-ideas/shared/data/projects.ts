@@ -9,8 +9,11 @@ export type Project = {
   longDescription: string;
   /** Cover image shown on the work listing. Replace with fresh screenshots later. */
   image: string;
-  /** Detail-page gallery. Add new screenshots here as they are ready. */
+  /** Detail-page gallery of phone (portrait) screens. The first three form the
+   *  fanned trio on tiles and the case-study stage. */
   gallery: string[];
+  /** Landscape web screens, shown in browser-window frames on the case study. */
+  webShots?: string[];
   tags: string[];
   date: string;
   year: number;
@@ -39,7 +42,12 @@ export type Project = {
   /** Apple App Store link */
   iosLink?: string;
   apkLink?: string;
-  video?: string;
+  /** Films shown on the case-study page, in order. `poster` is a frame of the
+   *  film itself; `orientation` decides the stage it plays on. */
+  films?: Film[];
+  /** 'feature' projects fill the big square mosaic on /work; 'more' projects
+   *  (thinner on imagery for now) sit in the quieter row beneath it. */
+  tier: 'feature' | 'more';
   /** Which Nepali craft frames the hero shot on the case-study page:
    *  'window' (carved Newari window — portrait/mobile shots) or
    *  'thangka' (silk scroll — web/landscape shots). */
@@ -67,19 +75,30 @@ export type Project = {
   };
 };
 
+export type Film = {
+  src: string;
+  poster: string;
+  title: string;
+  orientation: 'landscape' | 'portrait';
+};
+
 export const PROJECTS: Project[] = [
   {
     // Rebranded from JESTHA to Nepaler in 2026; jestha.com now 301s to
     // nepaler.com. The old /work/jestha URL is redirected in nuxt.config.ts (routeRules).
     // Note the app store listings are still published under the Jestha name,
     // which is why the copy below mentions both.
+    // Screens are the raw iPhone release-build captures of the 2026-11 store
+    // set (dream-jestha: mobile-app-jestha/store-assets/screenshots/
+    // iphone-captures), all seeded demo accounts; the cover is its Play
+    // feature graphic.
     slug: 'nepaler',
+    tier: 'feature',
     brand: { bg: '#14595F', fg: '#EDF7F6' },
-    frameIcon: '/works/jestha/logo.webp',
+    frameIcon: '/works/nepaler/nepaler-icon.webp',
     frame: 'window',
-    frameShot: '/works/jestha/jestha-framecrop.webp',
     appMeta: {
-      icon: '/works/jestha/logo.webp',
+      icon: '/works/nepaler/nepaler-icon.webp',
       ageRating: '13+',
       category: 'Social Networking',
       developer: 'The Brilliant Ideas',
@@ -94,14 +113,18 @@ export const PROJECTS: Project[] = [
       "Case study: Nepaler, Nepal's own social network with a feed, short-form Clips, Adda discussions, and messaging, designed and built by The Brilliant Ideas.",
     longDescription:
       'Nepaler is a social platform made for Nepal, a space for open dialogue, community, and free expression. It has grown from a feed and profiles into a full network carrying short-form Clips, Adda discussion rooms, direct messaging, and a Market Prices section that no platform designed abroad would ever think to build.',
-    image: '/works/Jestha.webp',
+    image: '/works/nepaler/nepaler-feature.webp',
     gallery: [
-      '/works/jestha/j1.webp',
-      '/works/jestha/j2.webp',
-      '/works/jestha/j3.webp',
-      '/works/jestha/j4.webp',
-      '/works/jestha/j5.webp',
-      '/works/jestha/j6.webp',
+      '/works/nepaler/n01-story.webp',
+      '/works/nepaler/n02-home.webp',
+      '/works/nepaler/n03-brand.webp',
+      '/works/nepaler/n04-clips.webp',
+      '/works/nepaler/n05-private.webp',
+      '/works/nepaler/n06-shop.webp',
+      '/works/nepaler/n07-chat.webp',
+      '/works/nepaler/n08-adda.webp',
+      '/works/nepaler/n09-dashboard.webp',
+      '/works/nepaler/n10-market.webp',
     ],
     tags: ['Mobile App', 'Social Platform'],
     date: 'April 2023',
@@ -143,6 +166,11 @@ export const PROJECTS: Project[] = [
     // data. Claims below are limited to what nepedu.com and the store
     // listings say has shipped.
     slug: 'nepedu',
+    tier: 'feature',
+    films: [
+      { src: '/works/nepedu/gyanu-demo.mp4', poster: '/works/nepedu/gyanu-demo-poster.webp', title: 'Gyanu drafts, staff approve', orientation: 'landscape' },
+      { src: '/works/nepedu/parent-app.mp4', poster: '/works/nepedu/parent-app-poster.webp', title: 'The school in a parent’s pocket', orientation: 'landscape' },
+    ],
     brand: { bg: '#243B7A', fg: '#FAF7E6' },
     frameIcon: '/works/nepedu/nepedu-icon.webp',
     frame: 'window',
@@ -206,7 +234,84 @@ export const PROJECTS: Project[] = [
     iosLink: 'https://apps.apple.com/np/app/nepedu/id6819157113',
   },
   {
+    // Our own product, live since December 2026. Phone screens are the raw
+    // store captures from the MyHRHouse repo (design/app-store/screens), the
+    // web screens are the ones myhrhouse.com shows, and the film is its promo
+    // (docs/promo), re-encoded at 720p. All demo-company data. The employee
+    // app has no store listing yet: add appLink / iosLink once it is published.
+    slug: 'myhrhouse',
+    tier: 'feature',
+    brand: { bg: '#4A0E16', fg: '#FFF1EE' },
+    frameIcon: '/works/myhrhouse/myhrhouse-icon.webp',
+    frame: 'window',
+    appMeta: {
+      icon: '/works/myhrhouse/myhrhouse-icon.webp',
+      category: 'Business',
+      developer: 'The Brilliant Ideas',
+      language: 'EN',
+    },
+    title: 'MyHRHouse',
+    tagline: 'From attendance to approved payroll in one place',
+    description:
+      'HR and payroll software for Nepali companies: Bikram Sambat attendance, leave, SSF, PF, CIT and TDS payroll with maker-checker approval, payslips, and bank files.',
+    seoDescription:
+      'Case study: MyHRHouse, HR and payroll software for Nepali SMEs with Bikram Sambat attendance, SSF and TDS payroll, and an employee app, by The Brilliant Ideas.',
+    longDescription:
+      'MyHRHouse runs the monthly HR routine of a Nepali company with 5 to 100 people. Attendance, leave, salaries, and the statutory rules live in one system on the web, payroll is calculated the same way every Bikram Sambat month and passes through a second pair of hands before anyone signs, and employees check in, request leave, and read their payslips on their own phone.',
+    image: '/works/myhrhouse/myhrhouse-feature.webp',
+    gallery: [
+      '/works/myhrhouse/m3-attendance.webp',
+      '/works/myhrhouse/m1-home.webp',
+      '/works/myhrhouse/m5-payslip.webp',
+      '/works/myhrhouse/m2-check-out.webp',
+      '/works/myhrhouse/m4-leave.webp',
+    ],
+    webShots: [
+      '/works/myhrhouse/w1-payroll.webp',
+      '/works/myhrhouse/w2-attendance-register.webp',
+      '/works/myhrhouse/w3-employees.webp',
+    ],
+    tags: ['SaaS Platform', 'Mobile App'],
+    date: 'December 2026',
+    year: 2026,
+    caseStudy: {
+      projectType: 'HR and payroll SaaS: web, Android and iOS',
+      role: 'Our own product: research, product design, brand, full-stack development, mobile app, infrastructure',
+      challenge: [
+        'Most Nepali companies still run salaries from an Excel sheet that only one person truly understands. Attendance is copied from a fingerprint device, leave comes from a register, and SSF and TDS come from a formula someone wrote years ago. One wrong cell and the bank file is wrong, and nobody notices until an employee does.',
+        'The HR software that does exist is mostly built abroad. It thinks in January-to-December years and 30-day months, while a Nepali payroll runs on a fiscal year from Shrawan to Ashadh, months of 29 to 32 days, and a salary register that HR prepares, finance checks, and an authorised person signs before it goes to the bank. We set out to build software that fits that routine instead of asking a company to abandon it.',
+      ],
+      approach: [
+        'We modelled the routine before the screens. Payroll moves through six states, from Draft through Checked, Approved, Sent to bank, and Paid to Locked, and the system enforces separation of duties: the person who prepared a payroll cannot approve it. Once approved, the figures are frozen in a checksummed snapshot, and any later fix is a controlled reversal rather than a silent edit.',
+        'Nepal is in the arithmetic, not the settings. Attendance, leave, and payroll run by Bikram Sambat month at its real length. SSF, PF, CIT, and TDS come from a versioned policy per fiscal year that stays marked unverified until the company’s accountant signs it off, and money is calculated in exact decimals so a rupee never drifts.',
+        'Attendance had to arrive however a company already takes it: a rotating QR code at the office, ZKTeco devices pushing punches directly, a spreadsheet import with an error report, or an offline check-in that syncs later with its original time. Every source feeds the same register, and every manual edit is audited.',
+        'Because one system holds the salaries and bank details of many companies, security was designed in from the first table. Every record is scoped to its company in the data layer and fails closed, bank account numbers and PAN are encrypted at rest, and an append-only audit log records who did what.',
+      ],
+      outcome: [
+        'MyHRHouse went live in December 2026: the product at app.myhrhouse.com and the website at myhrhouse.com. A company signs itself up, adds its people, and runs its first payroll without waiting for a sales call.',
+        'Each month it produces what the company and its bank actually use: a salary register PDF with Prepared, Checked, and Approved signature blocks, branded payslips, and bank files as CSV or XLSX. Employees get their own HR desk on the phone, with check-in, leave requests and balances, and payslips in an app built for Android and iOS.',
+        'Alongside the product sit free tools for anyone running payroll in Nepal: calculators for salary tax, SSF, gratuity, in-hand salary, and Dashain allowance, a Nepali date converter, and salary sheet and attendance register templates.',
+        'It is our second SaaS product after NepEdu, and the least forgiving: payroll leaves no room for a rounding error. The approval workflow, the company isolation, and the audit trail built here are the patterns we now bring to every client system that moves money.',
+      ],
+      highlights: [
+        { title: 'Maker-checker, enforced', text: 'Six payroll states with separation of duties, so the person who prepares a payroll can never be the one who approves it.' },
+        { title: 'Bikram Sambat arithmetic', text: 'Months of 29 to 32 days, a Shrawan-to-Ashadh fiscal year, and SSF, PF, CIT, and TDS from a versioned, accountant-verified policy.' },
+        { title: 'Attendance from any source', text: 'Rotating QR check-in, ZKTeco device push, spreadsheet import, and offline punches that sync later, all feeding one audited register.' },
+        { title: 'Bank-ready outputs', text: 'A signed salary register PDF, branded payslips, and CSV or XLSX bank files, all from a frozen, checksummed payroll.' },
+      ],
+      stack: ['Node.js & Express', 'Prisma & PostgreSQL', 'React, Vite & Tailwind', 'React Native (Expo)', 'Astro', 'Docker & Caddy'],
+    },
+    externalLink: 'https://myhrhouse.com/',
+    films: [
+      { src: '/works/myhrhouse/promo.mp4', poster: '/works/myhrhouse/promo-poster.webp', title: 'The promo film', orientation: 'portrait' },
+    ],
+  },
+  {
     slug: 'pixeryhub',
+    tier: 'feature',
+    films: [
+      { src: '/works/pixeryhub/birthday-wish.mp4', poster: '/works/pixeryhub/birthday-wish-poster.webp', title: 'A birthday wish, sent in any chat', orientation: 'portrait' },
+    ],
     brand: { bg: '#1B1C20', fg: '#F5F2EC' },
     frameIcon: '/works/pixeryhub/ph-logo.webp',
     frame: 'window',
@@ -224,6 +329,8 @@ export const PROJECTS: Project[] = [
       '/works/pixeryhub/ph-ios2.webp',
       '/works/pixeryhub/ph-ios3.webp',
       '/works/pixeryhub/image1.webp',
+    ],
+    webShots: [
       '/works/pixeryhub/image2.webp',
       '/works/pixeryhub/image3.webp',
       '/works/pixeryhub/image4.webp',
@@ -261,6 +368,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: 'brilliant-chess',
+    tier: 'feature',
     brand: { bg: '#B94E12', fg: '#FFF4EA' },
     frameIcon: '/works/chess/icon-without-bg.webp',
     frame: 'window',
@@ -310,10 +418,13 @@ export const PROJECTS: Project[] = [
       stack: ['Cross-platform mobile', 'Realtime multiplayer', 'Bluetooth peer-to-peer', 'On-device game engine'],
     },
     apkLink: '/works/chess/the-brilliant-chess.apk',
-    video: '/works/chess/promo.mp4',
+    films: [
+      { src: '/works/chess/promo.mp4', poster: '/works/chess/promo-poster.webp', title: 'The launch film', orientation: 'landscape' },
+    ],
   },
   {
     slug: 'confidia',
+    tier: 'feature',
     brand: { bg: '#2E5E4E', fg: '#F0F5EF' },
     frameIcon: '/works/confidia/confidia-logo.webp',
     frame: 'window',
@@ -366,6 +477,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: 'brilliant-sudoku',
+    tier: 'more',
     brand: { bg: '#C05A10', fg: '#FFF4EA' },
     frameIcon: '/works/sudoku/sudoku-logo.webp',
     frame: 'window',
@@ -415,6 +527,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: 'nepalinest',
+    tier: 'more',
     brand: { bg: '#233242', fg: '#EFF3F6' },
     frame: 'thangka',
     title: 'NepaliNest',
@@ -426,7 +539,8 @@ export const PROJECTS: Project[] = [
     longDescription:
       'NepaliNest is a marketplace built for Nepali buyers and sellers, with new and used products, simple listings, and a shopping experience designed around local needs.',
     image: '/works/nn/nn1.webp',
-    gallery: ['/works/nn/nn1.webp', '/works/nn/nn2.webp', '/works/nn/nn3.webp', '/works/nn/nn4.webp'],
+    gallery: ['/works/nn/nn2.webp'],
+    webShots: ['/works/nn/nn1.webp', '/works/nn/nn3.webp', '/works/nn/nn4.webp'],
     tags: ['E-commerce', 'Web App'],
     date: 'April 2021',
     year: 2021,
@@ -459,6 +573,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: 'the-brilliant-canvas',
+    tier: 'more',
     brand: { bg: '#3B3455', fg: '#F2F0F7' },
     frame: 'thangka',
     title: 'The Brilliant Canvas',
@@ -470,7 +585,8 @@ export const PROJECTS: Project[] = [
     longDescription:
       'The Brilliant Canvas lets anyone design a t-shirt and see it in real time on an interactive 3D model. Drag, rotate, recolor, and export, all in the browser.',
     image: '/works/tbc/tbc3.webp',
-    gallery: ['/works/tbc/tbc3.webp', '/works/tbc/TBC2.webp', '/works/tbc/tbc4.webp', '/works/tbc/tbc1.webp'],
+    gallery: ['/works/tbc/tbc1.webp'],
+    webShots: ['/works/tbc/tbc3.webp', '/works/tbc/TBC2.webp', '/works/tbc/tbc4.webp'],
     tags: ['3D Design', 'Web App'],
     date: 'April 2022',
     year: 2022,

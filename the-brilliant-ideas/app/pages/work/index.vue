@@ -2,10 +2,15 @@
 import { pageUrl } from '#shared/data/site';
 import { PROJECTS } from '#shared/data/projects';
 
+// Expedition numbers follow PROJECTS order (user-mandated), across both tiers.
+const numbered = PROJECTS.map((project, i) => ({ project, no: String(i + 1).padStart(2, '0') }));
+const feature = numbered.filter(({ project }) => project.tier === 'feature');
+const more = numbered.filter(({ project }) => project.tier === 'more');
+
 const url = usePageSeo('/work', {
   title: 'Our Work: Projects & Case Studies',
   description:
-    'Explore projects by The Brilliant Ideas: The Brilliant Chess, PixeryHub, Nepaler, NepaliNest, and more. Websites, mobile apps, and products built in Nepal.',
+    'Explore projects by The Brilliant Ideas: Nepaler, NepEdu, MyHRHouse, PixeryHub, The Brilliant Chess, and more. Websites, mobile apps, and SaaS built in Nepal.',
   ogTitle: 'Our Work | The Brilliant Ideas',
   ogDescription: 'Websites, mobile apps, and digital products built in Nepal by The Brilliant Ideas.',
   ogType: 'website',
@@ -61,93 +66,135 @@ useJsonLd({
       </div>
     </section>
 
-    <!-- Projects — each card is a doorway into that project's brand world -->
-    <section class="bg-paper-warm pb-20">
+    <!-- The mosaic — edge to edge, square brand tiles hung like plates on a
+         gallery wall; each one a doorway into that project's own world -->
+    <section class="bg-paper-warm pb-16 sm:pb-24">
       <ArtRidge fill="#F4EEE3" class="-mt-px h-14 -translate-y-full sm:h-20" />
-      <div class="container-site space-y-8 pt-14 sm:space-y-10">
-        <Reveal v-for="(project, i) in PROJECTS" :key="project.slug" as="article">
+      <h2 class="sr-only">Featured projects</h2>
+      <div class="grid gap-1.5 px-1.5 pt-6 sm:grid-cols-2 lg:grid-cols-3">
+        <Reveal
+          v-for="({ project, no }, i) in feature"
+          :key="project.slug"
+          as="article"
+          :delay="(i % 3) * 90"
+        >
           <NuxtLink
             :to="`/work/${project.slug}`"
-            class="group relative block overflow-hidden rounded-[2rem] transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_36px_82px_-34px_rgba(34,48,58,0.38)] motion-reduce:hover:translate-y-0"
-            :style="{ background: project.brand.bg, boxShadow: '0 18px 52px -32px rgba(34,48,58,0.34)' }"
+            class="group relative flex aspect-square flex-col overflow-hidden"
+            :style="{ background: project.brand.bg }"
           >
-            <CardChrome :title="project.title" :fg="project.brand.fg" watermark-class="text-[7rem] sm:text-[11rem]" />
+            <CardChrome
+              :title="project.title"
+              :fg="project.brand.fg"
+              watermark-class="text-[6.5rem] sm:text-[8rem]"
+              frame-class="inset-3 rounded-[1.25rem] sm:inset-4"
+            />
 
-            <div
-              class="relative grid items-center gap-10 p-7 sm:p-12 lg:grid-cols-[1.1fr_1fr] lg:gap-14"
-              :class="{ 'lg:[&>*:first-child]:order-2': i % 2 === 1 }"
-            >
-              <div>
-                <p
-                  class="text-xs font-semibold uppercase tracking-[0.28em]"
-                  :style="{ color: project.brand.fg, opacity: 0.6 }"
-                >
-                  Expedition {{ String(i + 1).padStart(2, '0') }} · {{ project.date }}
-                </p>
-                <TrailFlags class="mt-3 h-4 w-[68px]" :color="project.brand.fg" />
-                <NuxtImg
-                  v-if="project.frameIcon"
-                  :src="project.frameIcon"
-                  alt=""
-                  aria-hidden="true"
-                  width="824"
-                  sizes="56px"
-                  class="mt-6 h-12 w-12 object-contain sm:h-14 sm:w-14"
+            <!-- masthead: number and date, the mark in the corner -->
+            <div class="relative flex items-start justify-between p-7 sm:p-8">
+              <p
+                class="text-[11px] font-semibold uppercase tracking-[0.3em]"
+                :style="{ color: project.brand.fg, opacity: 0.62 }"
+              >
+                {{ no }} · {{ project.date }}
+              </p>
+              <NuxtImg
+                v-if="project.frameIcon"
+                :src="project.frameIcon"
+                alt=""
+                aria-hidden="true"
+                width="824"
+                sizes="48px"
+                class="h-10 w-10 object-contain sm:h-11 sm:w-11"
+              />
+            </div>
+
+            <!-- the work itself, centred on its own ground. The fan stands about
+                 as tall as it is wide, so it is sized from the free height
+                 between masthead and name, never from the tile's width. -->
+            <div class="relative flex min-h-0 flex-1 items-center justify-center">
+              <div class="flex aspect-[0.9] h-full max-w-full items-center">
+                <ProjectVisual
+                  :project="project"
+                  :priority="i < 3"
+                  class="w-full transition-transform duration-700 ease-out group-hover:scale-[1.04] motion-reduce:group-hover:scale-100"
                 />
-                <h2
-                  class="mt-4 font-display text-[2rem] font-black leading-[1.0] tracking-tight sm:text-[3.3rem]"
+              </div>
+            </div>
+
+            <!-- the name, and the way in -->
+            <div class="relative flex items-end justify-between gap-6 p-7 sm:p-8">
+              <div>
+                <h3
+                  class="font-display text-[1.9rem] font-black leading-none tracking-tight sm:text-[2.2rem]"
                   :style="{ color: project.brand.fg }"
                 >
                   {{ project.title }}
-                </h2>
-                <p class="mt-4 font-display text-lg italic sm:text-xl" :style="{ color: project.brand.fg, opacity: 0.85 }">
+                </h3>
+                <p class="mt-2 font-display text-[0.95rem] italic" :style="{ color: project.brand.fg, opacity: 0.78 }">
                   {{ project.tagline }}
                 </p>
-                <p class="mt-4 max-w-md leading-relaxed" :style="{ color: project.brand.fg, opacity: 0.75 }">
-                  {{ project.description }}
-                </p>
-                <div class="mt-5 flex flex-wrap gap-2">
-                  <span
-                    v-for="tag in project.tags"
-                    :key="tag"
-                    class="rounded-full border px-3.5 py-1.5 text-xs font-semibold"
-                    :style="{ borderColor: `${project.brand.fg}40`, color: project.brand.fg, backgroundColor: `${project.brand.fg}14` }"
-                  >
-                    {{ tag }}
-                  </span>
-                </div>
-                <span
-                  class="mt-7 inline-flex items-center gap-2 font-semibold"
-                  :style="{ color: project.brand.fg }"
-                >
-                  <span class="relative">
-                    Explore the journey
-                    <span
-                      aria-hidden="true"
-                      class="absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 bg-current transition-transform duration-300 ease-out group-hover:scale-x-100 motion-reduce:transition-none"
-                    />
-                  </span>
-                  <svg
-                    class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1.5 motion-reduce:transition-none"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2.5"
-                    viewBox="0 0 24 24"
-                  >
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                  </svg>
-                </span>
               </div>
-
-              <!-- the work itself: mini fan of screens, or a browser card -->
-              <ProjectVisual
-                :project="project"
-                :priority="i === 0"
-                :class="project.frame === 'window' ? 'max-w-[460px]' : 'max-w-[520px]'"
-              />
+              <span
+                aria-hidden="true"
+                class="grid h-11 w-11 shrink-0 place-items-center rounded-full border transition-[transform,background-color] duration-300 ease-out group-hover:translate-x-1 motion-reduce:group-hover:translate-x-0"
+                :style="{ borderColor: `${project.brand.fg}4D`, color: project.brand.fg }"
+              >
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </span>
             </div>
           </NuxtLink>
         </Reveal>
+      </div>
+
+      <!-- More from the log — quieter tiles for the projects still gathering imagery -->
+      <div v-if="more.length" class="container-site pt-20 sm:pt-24">
+        <Reveal>
+          <p class="chapter">
+            More from the log
+            <span class="font-devanagari text-base normal-case tracking-normal text-ink-faint" lang="ne">
+              · थप काम
+            </span>
+          </p>
+        </Reveal>
+        <div class="mt-8 grid gap-5 sm:grid-cols-3">
+          <Reveal v-for="({ project, no }, i) in more" :key="project.slug" as="article" :delay="i * 80">
+            <NuxtLink
+              :to="`/work/${project.slug}`"
+              class="group relative flex aspect-[4/5] flex-col overflow-hidden rounded-[1.5rem] transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_30px_70px_-34px_rgba(34,48,58,0.45)] motion-reduce:hover:translate-y-0"
+              :style="{ background: project.brand.bg, boxShadow: '0 14px 40px -30px rgba(34,48,58,0.34)' }"
+            >
+              <CardChrome
+                :title="project.title"
+                :fg="project.brand.fg"
+                watermark-class="text-[5rem]"
+                frame-class="inset-2.5 rounded-[1.15rem]"
+              />
+              <p
+                class="relative p-6 text-[11px] font-semibold uppercase tracking-[0.3em]"
+                :style="{ color: project.brand.fg, opacity: 0.62 }"
+              >
+                {{ no }} · {{ project.date }}
+              </p>
+              <div class="relative flex min-h-0 flex-1 items-center justify-center px-6">
+                <div v-if="project.frame === 'window'" class="flex aspect-[0.9] h-full max-w-full items-center">
+                  <ProjectVisual :project="project" class="w-full" />
+                </div>
+                <ProjectVisual v-else :project="project" class="w-[88%]" />
+              </div>
+              <div class="relative p-6">
+                <h3 class="font-display text-2xl font-black leading-none" :style="{ color: project.brand.fg }">
+                  {{ project.title }}
+                </h3>
+                <p class="mt-2 font-display text-sm italic" :style="{ color: project.brand.fg, opacity: 0.78 }">
+                  {{ project.tagline }}
+                </p>
+              </div>
+            </NuxtLink>
+          </Reveal>
+        </div>
       </div>
     </section>
 
