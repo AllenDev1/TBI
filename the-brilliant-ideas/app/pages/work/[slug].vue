@@ -49,6 +49,8 @@ const plateShots = afterStage.slice(pairShots.length);
 // a web project's stage already shows project.image, so don't hang it twice
 const webShots = (project.webShots ?? []).filter((src) => isApp || src !== project.image);
 const films = project.films ?? [];
+const tabletShots = project.tabletShots ?? [];
+const keyArt = project.keyArt ?? [];
 
 // Paper and warm paper alternate down the page; each Ridge is painted in the
 // colour of the section it opens.
@@ -350,6 +352,17 @@ useJsonLd(
             </div>
           </Reveal>
         </div>
+
+        <!-- Key art: the finished brand artwork, shown wide -->
+        <Reveal v-for="art in keyArt" :key="art.src" class="mt-4 sm:mt-5">
+          <NuxtImg
+            :src="art.src"
+            :alt="art.alt"
+            loading="lazy"
+            sizes="xs:94vw lg:1104px"
+            class="h-auto w-full rounded-[1.75rem] border border-ink/10"
+          />
+        </Reveal>
       </div>
 
       <!-- What we did: the role in a sentence, then the pieces worth naming -->
@@ -385,15 +398,22 @@ useJsonLd(
       <div v-if="films.length" class="container-site mt-20 space-y-14 sm:mt-28 sm:space-y-20">
         <Reveal>
           <p class="chapter">
-            The showreel
+            In motion
             <span class="font-devanagari text-base normal-case tracking-normal text-ink-faint" lang="ne">
               · चलचित्र
             </span>
           </p>
         </Reveal>
         <Reveal v-for="(film, i) in films" :key="film.src" as="figure">
+          <FilmSting
+            v-if="film.kind === 'sting'"
+            :src="film.src"
+            :poster="film.poster"
+            :title="`${project.title}: ${film.title}`"
+            :ground="film.ground ?? PAPER"
+          />
           <video
-            v-if="film.orientation === 'landscape'"
+            v-else-if="film.orientation === 'landscape'"
             controls
             playsinline
             preload="none"
@@ -425,6 +445,37 @@ useJsonLd(
             <span class="normal-case tracking-normal text-sm font-medium text-ink-soft">{{ film.title }}</span>
           </figcaption>
         </Reveal>
+      </div>
+
+      <!-- On the iPad: tablet screens in a dark tablet frame -->
+      <div v-if="tabletShots.length" class="container-site mt-20 sm:mt-28">
+        <Reveal>
+          <p class="chapter">
+            On the iPad
+            <span class="font-devanagari text-base normal-case tracking-normal text-ink-faint" lang="ne">
+              · ठूलो पर्दा
+            </span>
+          </p>
+        </Reveal>
+        <div class="mt-10 grid gap-5 sm:grid-cols-3 sm:gap-6">
+          <Reveal
+            v-for="(src, i) in tabletShots"
+            :key="src"
+            :delay="i * 90"
+            :class="{ 'sm:mt-12': i % 2 === 1 }"
+          >
+            <div class="rounded-[1.6rem] bg-himal-night p-2.5 shadow-[0_30px_70px_-30px_rgba(9,14,20,0.6)] transition-transform duration-500 ease-out hover:-translate-y-1.5 motion-reduce:hover:translate-y-0">
+              <NuxtImg
+                :src="src"
+                :alt="`${project.title} on the iPad, screen ${i + 1}`"
+                width="1400"
+                loading="lazy"
+                sizes="xs:90vw sm:340px"
+                class="h-auto w-full rounded-[1.1rem]"
+              />
+            </div>
+          </Reveal>
+        </div>
       </div>
     </section>
 
