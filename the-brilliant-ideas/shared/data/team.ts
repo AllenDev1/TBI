@@ -58,16 +58,6 @@ export const TEAM: TeamMember[] = [
     },
   },
   {
-    name: 'Yana Chaudhary',
-    role: 'Social Media Manager',
-    image: '/team/yana.webp',
-    bio: 'Managing social presence and engaging with our community.',
-    social: {
-      instagram: 'https://www.instagram.com/that_kid_yana/',
-      linkedin: 'https://www.linkedin.com/in/yana-chaudhary/',
-    },
-  },
-  {
     name: 'Ujjwal Dev',
     role: 'Graphic Designer',
     image: '/team/ujjwal.webp',
